@@ -21,15 +21,42 @@ const dist = (aLat: number, aLng: number, bLat: number, bLng: number) => {
   return Math.sin(dLat / 2) ** 2 + Math.cos(r(aLat)) * Math.cos(r(bLat)) * Math.sin(dLng / 2) ** 2;
 };
 
+/**
+ * Doorstep cities (Nathan, 24 Nov 2026). Each takes every venue within 30km of its centre, so Salford sits under
+ * Manchester and Hove under Brighton. A venue in reach of two goes to the nearer. A venue outside all of them keeps
+ * its own town as its city.
+ */
+export const HUBS = [
+  { name: 'London', lat: 51.5074, lng: -0.1278 },
+  { name: 'Manchester', lat: 53.4808, lng: -2.2426 },
+  { name: 'Birmingham', lat: 52.4862, lng: -1.8904 },
+  { name: 'Glasgow', lat: 55.8642, lng: -4.2518 },
+  { name: 'Liverpool', lat: 53.4084, lng: -2.9916 },
+  { name: 'Bristol', lat: 51.4545, lng: -2.5879 },
+  { name: 'Cardiff', lat: 51.4816, lng: -3.1791 },
+  { name: 'Brighton', lat: 50.8225, lng: -0.1372 },
+] as const;
+export const HUB_RADIUS_KM = 30;
+const km = (aLat: number, aLng: number, bLat: number, bLng: number) => 2 * 6371 * Math.asin(Math.sqrt(dist(aLat, aLng, bLat, bLng)));
+
+/** The Doorstep city a listing belongs to: the nearest hub within 30km, else the venue's own town. */
+export function cityOf(l: Place): string {
+  if (l.venue_lat == null || l.venue_lng == null) return l.venue_city;
+  let best: string | null = null, bestKm = HUB_RADIUS_KM;
+  for (const h of HUBS) { const d = km(l.venue_lat, l.venue_lng, h.lat, h.lng); if (d <= bestKm) { best = h.name; bestKm = d; } }
+  return best ?? l.venue_city;
+}
+
 export function useCity(listings: Place[] | undefined) {
   // Cities with nights on, busiest first, each with a centre from its venues.
   const cities = useMemo(() => {
     const m = new Map<string, { name: string; n: number; lat: number; lng: number; k: number }>();
     for (const l of listings ?? []) {
-      const c = m.get(l.venue_city) ?? { name: l.venue_city, n: 0, lat: 0, lng: 0, k: 0 };
+      const name = cityOf(l);
+      const c = m.get(name) ?? { name, n: 0, lat: 0, lng: 0, k: 0 };
       c.n++;
       if (l.venue_lat != null && l.venue_lng != null) { c.lat += l.venue_lat; c.lng += l.venue_lng; c.k++; }
-      m.set(l.venue_city, c);
+      m.set(name, c);
     }
     const list = [...m.values()].map((c) => ({ name: c.name, count: c.n, lat: c.k ? c.lat / c.k : null, lng: c.k ? c.lng / c.k : null }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
