@@ -1,11 +1,15 @@
 // POST /api/checkout  { ticketTypeId, quantity, affiliateCode?, visitorId? }
 // Holds stock, then opens a Stripe Checkout page for the exact server-side price.
-// Anyone signed in can buy. A valid partner link is recorded on the order for partner reporting.
+// Buying tickets is the only payment (no membership or subscription since 24 Nov 2026). Anyone signed in
+// can buy; a valid partner link is recorded on the order for partner reporting. Free (£0) orders skip
+// Stripe and are completed at once. Door passes appear in the wallet as soon as the order is paid.
 import { z } from 'zod';
 import { env } from '../server/env.js';
 import { bodyOf, fromDbError, handler, HttpError } from '../server/http.js';
 import { ensureCustomer, stripe } from '../server/stripe.js';
+import { expireSupersededSessions, lineItems, STRIPE_MIN_GBP_PENCE } from '../server/checkout.js';
 import { db, requireUser } from '../server/supabase.js';
+import { queuePaidOrderEmails } from '../server/orders.js';
 
 const Body = z.object({
   ticketTypeId: z.string().uuid(),
@@ -34,25 +38,30 @@ export default handler(['POST'], async (req) => {
   }
   if (body.marketingChannel) await db().from('orders').update({ marketing_channel: body.marketingChannel }).eq('id', order.id);
 
-  const { data: ev } = await db().from('events').select('slug, title, image_url, venue:venues(name)').eq('id', order.event_id).single();
   const site = env().SITE_URL;
-  try {
-    const customer = await ensureCustomer(user);
-    const lines = [{
-      quantity: order.quantity,
-      price_data: {
-        currency: 'gbp',
-        unit_amount: order.unit_price_pence,
-        product_data: {
-          name: `${ev?.title} (${order.ticket_type_name})`,
-          description: (ev?.venue as unknown as { name: string } | null)?.name ?? undefined,
-          images: ev?.image_url ? [ev.image_url] : undefined,
-        },
-      },
-    }];
-    if (order.unit_fee_pence > 0) {
-      lines.push({ quantity: order.quantity, price_data: { currency: 'gbp', unit_amount: order.unit_fee_pence, product_data: { name: 'Booking fee', description: undefined, images: undefined } } });
+  const release = () => db().rpc('release_reservation', { p_reservation: order.reservation_id, p_status: 'cancelled' });
+
+  // Free tickets: nothing to pay, so no Stripe page. The database refuses this for any order that costs money.
+  if (order.total_pence === 0) {
+    const { data: done, error: fErr } = await db().rpc('fulfil_free_order', { p_order: order.id });
+    if (fErr || done?.status !== 'paid') {
+      await release();
+      throw fErr ? fromDbError(fErr) : new HttpError(409, 'NOT_COMPLETED', 'We could not complete that order. Please try again.');
     }
+    // The passes are issued; a failed email must not fail the order (the wallet already shows them).
+    await queuePaidOrderEmails(order.id).catch((e) => console.error(`Order ${order.ref}: confirmation email not queued`, e));
+    return { url: `${site}/wallet?order=${order.ref}&paid=1`, orderRef: order.ref, free: true };
+  }
+  if (order.total_pence < STRIPE_MIN_GBP_PENCE) {
+    await release();
+    throw new HttpError(409, 'BELOW_CARD_MINIMUM', 'This ticket cannot be paid by card at that price. Please contact us.');
+  }
+
+  const { data: ev } = await db().from('events').select('slug, title, image_url, venue:venues(name)').eq('id', order.event_id).single();
+  try {
+    await expireSupersededSessions(user.id, order.event_id, order.id);
+    const customer = await ensureCustomer(user);
+    const lines = lineItems(order, ev as unknown as Parameters<typeof lineItems>[1]);
     const back = order.route === 'affiliate' && body.affiliateCode ? `${site}/go/${encodeURIComponent(body.affiliateCode)}` : `${site}/events/${ev?.slug}`;
     const session = await stripe().checkout.sessions.create(
       {
@@ -71,7 +80,7 @@ export default handler(['POST'], async (req) => {
     await db().from('orders').update({ stripe_checkout_session_id: session.id }).eq('id', order.id);
     return { url: session.url, orderRef: order.ref, expiresAt: new Date(session.expires_at * 1000).toISOString() };
   } catch (e) {
-    await db().rpc('release_reservation', { p_reservation: order.reservation_id, p_status: 'cancelled' });
+    await release();
     if (e instanceof HttpError) throw e;
     console.error('Stripe checkout failed', e);
     throw new HttpError(502, 'PAYMENT_UNAVAILABLE', 'Payments are not available right now. Please try again in a minute.', true);

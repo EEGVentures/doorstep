@@ -9,6 +9,17 @@
 
 The database decides the route (`create_reservation()`): a valid link for that event makes it a partner order; otherwise it is direct. An account can hold stock for at most 3 events at once, and a new hold on an event replaces the earlier one (`DS_HOLD_LIMIT`, security review 24 Nov 2026). A link is valid when its partner is admin-approved, the link is active, and the event's sales have not closed (or the link's own expiry, if set).
 
+## Paying (ticket-only checkout, 30 Nov 2026)
+
+1. `POST /api/checkout` (signed in) calls `create_reservation()`: stock is held for 35 minutes and the price is copied from the database onto the order. The browser never sends a price.
+2. **Free tickets (£0 total):** no Stripe page. `fulfil_free_order()` completes the order at once and the passes are in the wallet straight away. The database refuses this for any order that costs money (`DS_NOT_FREE`).
+3. **Paid tickets:** a Stripe Checkout page in `payment` mode (never `subscription`) for exactly the order total, expiring after 31 minutes. Opening a new checkout for the same night closes the customer's older Stripe page, so they cannot pay twice.
+4. **Stripe webhook** (`/api/webhooks/stripe`) is the only thing that marks an order paid. It checks Stripe's signature on the raw body, refuses live-mode events while `ALLOW_LIVE_PAYMENTS` is off, records each event once, then calls `fulfil_paid_checkout()`, which only completes the order if the Stripe page is the order's own, in GBP, for the exact total. Anything else becomes an "Orders needing attention" exception on `/ops` and issues no tickets.
+5. Paid: tickets and barcodes are issued in the same transaction and show in the wallet at once (door passes on purchase, 25 Nov 2026); the order-confirmed email is queued. Expired or failed bank payments release the hold.
+6. The partner link stays on the order throughout, so partner sales count only once paid, net of refunds.
+
+Stripe stays in TEST mode. Setup: `STRIPE_SECRET_KEY=sk_test_... SITE_URL=<staging URL> npm run stripe:setup` creates the webhook with the five events Doorstep uses (`checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`) and archives the old membership product if it exists. Test card: 4242 4242 4242 4242, any future date, any CVC.
+
 ## What we capture on the partner route
 
 | Data | Stored in | Why |
