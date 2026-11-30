@@ -40,4 +40,9 @@ echo "test    supabase/door-test-tickets.sql"
 $PSQL -f "$ROOT/supabase/door-test-tickets.sql" >/dev/null
 $PSQL -f "$ROOT/supabase/door-test-tickets.sql" >/dev/null
 $PSQL -f "$ROOT/tests/db/door_test_tickets_check.sql"
+# Bristol + Cardiff all-hands shows (staging only): load twice, every show upcoming on the day, door test on the Globe only.
+echo "test    supabase/sample-bristol-cardiff.sql"
+$PSQL -f "$ROOT/supabase/sample-bristol-cardiff.sql" >/dev/null
+$PSQL -f "$ROOT/supabase/sample-bristol-cardiff.sql" >/dev/null
+$PSQL -f "$ROOT/tests/db/bristol_cardiff_check.sql"
 echo "database tests passed"
