@@ -12,6 +12,10 @@ Stripe keys are optional. Without them, paid checkout, refunds and the Stripe we
 
 Refund tests need Stripe. To remove the free tickets afterwards: `update public.ticket_types set active = false where name = 'Door test (free)';`
 
+## Which show (Nathan, 30 Nov 2026)
+
+Ken tests at **The Globe, Cardiff: Retro Electro, Friday 4 December 2026, doors 6:30pm** (real date, from See Tickets). `supabase/sample-bristol-cardiff.sql` puts the only free **Door test (free)** ticket on that show and switches off the free tickets on every other show, so Thursday's all-hands demo shows real prices.
+
 ## What happens in a test
 
 1. Ken signs in on staging and buys tickets for the gig with a Stripe test card (`4242 4242 4242 4242`, any future expiry, any CVC, any postcode).
