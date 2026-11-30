@@ -3,8 +3,6 @@ import { db } from './supabase.js';
 import { enqueueEmail } from './email/outbox.js';
 import { formatPence } from './stripe.js';
 
-const REMINDER_MS = 24 * 3600_000; // reminder email goes the day before doors
-const REMINDER_MIN_GAP_MS = 2 * 3600_000; // no reminder if the order email went out less than ~2 hours earlier
 
 const fmt = (d: Date, tz: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...o }).format(d);
 export const dateLong = (d: Date, tz = 'Europe/London') => fmt(d, tz, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -49,7 +47,8 @@ function eventVars(o: OrderFull) {
     ticket_type: o.ticket_type_name,
     order_url: `${site}/wallet?order=${o.ref}`,
     tickets_url: `${site}/wallet?order=${o.ref}`,
-    wallet_url: `${site}/wallet?order=${o.ref}`,
+    wallet_url: `${site}/wallet?order=${o.ref}&add=apple`,
+    google_wallet_url: `${site}/wallet?order=${o.ref}&add=google`,
     events_url: `${site}/`,
     refund_policy_url: `${site}/legal/refunds`,
     calendar_url: `${site}/api/calendar?event=${o.event.slug}`,
@@ -60,7 +59,6 @@ function eventVars(o: OrderFull) {
 /** Queues the order emails after payment. Dedupe keys make this safe to call more than once. */
 export async function queuePaidOrderEmails(orderId: string) {
   const o = await loadOrder(orderId);
-  const doors = new Date(o.event.doors_at);
   const vars = {
     ...eventVars(o),
     unit_price: formatPence(o.unit_price_pence),
@@ -69,18 +67,9 @@ export async function queuePaidOrderEmails(orderId: string) {
     order_total: formatPence(o.total_pence),
   };
   await enqueueEmail({ template: 'order-confirmed', to: o.profile.email, userId: o.user_id, payload: vars, dedupeKey: `order-confirmed:${o.id}` });
-  // Door passes are in the order email. A reminder follows the day before doors, unless the
-  // show is so close that it would land right after the order email.
-  const remindAt = new Date(doors.getTime() - REMINDER_MS);
-  if (remindAt.getTime() - Date.now() >= REMINDER_MIN_GAP_MS) {
-    await enqueueEmail({
-      template: 'event-reminder', to: o.profile.email, userId: o.user_id, payload: vars, dedupeKey: `event-reminder:${o.id}`,
-      sendAfter: remindAt,
-    });
-  }
 }
 
-/** Stops a scheduled reminder email for a refunded order. */
+/** Stops a queued reminder email for a refunded order. The reminder was dropped on 30 Nov 2026; this only clears ones queued before then. */
 export async function cancelPendingOrderEmails(orderId: string) {
   await db().from('email_outbox').update({ status: 'cancelled' }).eq('dedupe_key', `event-reminder:${orderId}`).eq('status', 'queued');
 }

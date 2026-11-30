@@ -38,7 +38,7 @@ function countdown(ms: number) {
  * the code in the letterbox panel from the moment of purchase (25 Nov 2026), and the gradient doorstep line underneath.
  */
 /** Nathan's copy rule (5 Nov 2026): wherever "door pass" appears, follow it with this line. */
-export const PASS_LINE = 'Your digital ticket, in the Doorstep app and Apple Wallet.';
+export const PASS_LINE = 'Your digital ticket, in the Doorstep app, Apple Wallet and Google Wallet.';
 
 function DoorPass({ t }: { t: WalletTicket }) {
   const doors = new Date(t.doors_at).getTime();
@@ -96,7 +96,7 @@ function PassExplainer() {
   const toggle = () => { setOpen((o) => { try { localStorage.setItem('ds_pass_help', o ? 'closed' : 'open'); } catch { /* fine */ } return !o; }); };
   const steps = [
     ['Booked', 'Your pass and its code appear here as soon as you pay, counting down to doors.'],
-    ['Add it to Apple Wallet', 'Keep it on your phone, ready for the night. We send a reminder the day before.'],
+    ['Add it to your phone wallet', 'Apple Wallet or Google Wallet, so it’s ready for the night.'],
     ['Show it at the door', 'Staff scan the code on your phone. Turn your brightness up and you’re in.'],
   ];
   return (

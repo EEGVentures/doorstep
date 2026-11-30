@@ -1,11 +1,10 @@
 import { TEMPLATES, type TemplateId } from './templates.generated.js';
 
 // Subject lines signed off on 4 Nov 2026 (see the customer email journey PDF). Door passes arrive with the
-// order since 25 Nov 2026, so tickets-ready became a reminder the day before doors.
+// order since 25 Nov 2026. The day-before reminder was dropped on 30 Nov 2026 (Nathan).
 export const SUBJECTS: Record<TemplateId, string> = {
   'welcome': 'Welcome to Doorstep, {{first_name}}',
   'order-confirmed': 'You’re going to {{event_name}}',
-  'event-reminder': 'See you {{event_day}}: {{event_name}}',
   'event-cancelled': 'You’ve been refunded: {{event_name}} is cancelled',
   'event-changed': 'New {{change_label}} for {{event_name}}',
   'refund-issued': 'You’ve been refunded {{refund_amount}}: {{event_name}}',
