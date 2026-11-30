@@ -16,8 +16,10 @@ const schema = z.object({
   SUPABASE_URL: z.string().url(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
 
-  STRIPE_SECRET_KEY: z.string().startsWith('sk_'),
-  STRIPE_WEBHOOK_SECRET: z.string().startsWith('whsec_'),
+  // Optional so staging can run free (£0) door tests before Stripe is connected. Without them,
+  // paid checkout, refunds and the webhook answer "payments unavailable"; nothing else is affected.
+  STRIPE_SECRET_KEY: z.string().startsWith('sk_').optional(),
+  STRIPE_WEBHOOK_SECRET: z.string().startsWith('whsec_').optional(),
   // Live keys are refused unless this is explicitly "true". Nathan switches this on, nobody else.
   ALLOW_LIVE_PAYMENTS: z.enum(['true', 'false']).default('false'),
 
@@ -55,7 +57,7 @@ export function env(): Env {
     throw new Error(`Server configuration is incomplete: ${missing}`);
   }
   const e = parsed.data;
-  if (e.STRIPE_SECRET_KEY.startsWith('sk_live_') && e.ALLOW_LIVE_PAYMENTS !== 'true') {
+  if (e.STRIPE_SECRET_KEY?.startsWith('sk_live_') && e.ALLOW_LIVE_PAYMENTS !== 'true') {
     throw new Error('Live Stripe key found but ALLOW_LIVE_PAYMENTS is not "true". Use test keys until Nathan approves live billing.');
   }
   cached = e;

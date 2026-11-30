@@ -1,10 +1,16 @@
 import Stripe from 'stripe';
 import { env } from './env.js';
 import { db, type Profile } from './supabase.js';
+import { HttpError } from './http.js';
 
 let client: Stripe | undefined;
 export function stripe(): Stripe {
-  if (!client) client = new Stripe(env().STRIPE_SECRET_KEY, { appInfo: { name: 'Doorstep' } });
+  if (!client) {
+    const key = env().STRIPE_SECRET_KEY;
+    // Not connected yet (e.g. staging running free door tests): fail the payment step, not the whole server.
+    if (!key) throw new HttpError(503, 'PAYMENTS_OFF', 'Card payments are not switched on yet.', true);
+    client = new Stripe(key, { appInfo: { name: 'Doorstep' } });
+  }
   return client;
 }
 
