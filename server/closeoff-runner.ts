@@ -38,17 +38,8 @@ export async function runCloseoffs(now = new Date()) {
     const slot = dueSlot(now, doors, scheduleSlots(doors, schedule), done);
     if (!slot) continue;
 
-    // Every ticket for the event, valid or revoked, with its code (service role reads before the reveal).
-    const { data: tix, error: tErr } = await db()
-      .from('tickets')
-      .select('id, status, issued_at, holder_first_name, holder_last_name, barcode:ticket_barcodes(barcode), order:orders(ref, unit_price_pence, ticket_type_name)')
-      .eq('event_id', ev.id);
-    if (tErr) throw tErr;
-    const current: TicketRow[] = (tix ?? []).map((t: any) => ({
-      ticket_id: t.id, barcode: t.barcode?.barcode, status: t.status, issued_at: t.issued_at,
-      holder_first_name: t.holder_first_name, holder_last_name: t.holder_last_name,
-      order_ref: t.order.ref, unit_price_pence: t.order.unit_price_pence, ticket_type: t.order.ticket_type_name,
-    }));
+    // Every ticket for the event, valid or revoked, with its code (service role reads every code).
+    const current = await loadTicketRows(ev.id);
     if (current.every((t) => t.status === 'revoked') && !(existing ?? []).length) continue; // nothing ever sold
 
     // Last status we told the venue about, per ticket.
@@ -65,7 +56,7 @@ export async function runCloseoffs(now = new Date()) {
     const version = (existing?.at(-1)?.version ?? 0) + 1;
     const { csv, sha256 } = buildCsv(picked.rows, { id: ev.id, title: ev.title, venue_name: venue.name, doors_at: doors, timezone: venue.timezone }, version);
     const live = e.CLOSEOFF_LIVE_SENDING === 'true' && st.sending_enabled === true;
-    const recipients = live ? (ev.closeoff_recipients_override ?? (st.recipients as string[]) ?? []) : (e.CLOSEOFF_TEST_RECIPIENT ? [e.CLOSEOFF_TEST_RECIPIENT] : []);
+    const recipients = live ? (ev.closeoff_recipients_override ?? (st.recipients as string[]) ?? []) : e.CLOSEOFF_TEST_RECIPIENT;
 
     const { data: report, error: rErr } = await db().from('closeoff_reports').insert({
       event_id: ev.id, version, kind: slot.kind, slot_at: slot.at.toISOString(), row_count: picked.rows.length,
@@ -89,31 +80,71 @@ export async function runCloseoffs(now = new Date()) {
   return results;
 }
 
+async function loadTicketRows(eventId: string): Promise<TicketRow[]> {
+  const { data: tix, error } = await db()
+    .from('tickets')
+    .select('id, status, issued_at, holder_first_name, holder_last_name, barcode:ticket_barcodes(barcode), order:orders(ref, unit_price_pence, ticket_type_name)')
+    .eq('event_id', eventId);
+  if (error) throw error;
+  return (tix ?? []).map((t: any) => ({
+    ticket_id: t.id, barcode: t.barcode?.barcode, status: t.status, issued_at: t.issued_at,
+    holder_first_name: t.holder_first_name, holder_last_name: t.holder_last_name,
+    order_ref: t.order.ref, unit_price_pence: t.order.unit_price_pence, ticket_type: t.order.ticket_type_name,
+  }));
+}
+
+/**
+ * Door tests: emails the current list of valid tickets for one event, in the standard close-off CSV,
+ * straight away and ONLY to the internal test recipients (CLOSEOFF_TEST_RECIPIENT). It never goes to
+ * the venue, whatever the venue's settings, and it is not a numbered report, so the scheduled
+ * preview/final/revision sequence is unchanged.
+ */
+export async function sendTestCloseoff(eventId: string) {
+  const e = env();
+  const recipients = e.CLOSEOFF_TEST_RECIPIENT;
+  if (!recipients.length) return { delivery_status: 'skipped_no_recipient' as const, valid: 0, recipients };
+  const { data: ev, error } = await db().from('events')
+    .select('id, title, doors_at, venue:venues(name, timezone)').eq('id', eventId).single();
+  if (error || !ev) throw error ?? new Error('Event not found');
+  const venue = ev.venue as unknown as { name: string; timezone: string };
+  const current = await loadTicketRows(ev.id);
+  const picked = selectRows('final', current, new Map());
+  const { csv } = buildCsv(picked.rows, { id: ev.id, title: ev.title, venue_name: venue.name, doors_at: new Date(ev.doors_at), timezone: venue.timezone }, 0);
+  const delivery = await deliver({
+    ev, venueName: venue.name, timezone: venue.timezone, doors: new Date(ev.doors_at), version: 0, kind: 'door-test',
+    csv, picked, recipients, live: false, sentAt: new Date(),
+  });
+  return { ...delivery, valid: picked.validTotal, recipients };
+}
+
 async function deliver(a: {
   ev: { id: string; title: string }; venueName: string; timezone: string; doors: Date; version: number; kind: string;
-  csv: string; picked: ReturnType<typeof selectRows>; recipients: string[]; live: boolean;
+  csv: string; picked: ReturnType<typeof selectRows>; recipients: string[]; live: boolean; sentAt?: Date;
 }) {
   const e = env();
   if (!e.RESEND_API_KEY) return { delivery_status: 'failed' as const, delivery_error: 'RESEND_API_KEY not set' };
   const doorsLocal = localIso(a.doors, a.timezone);
-  const label = a.kind === 'revision' ? `Revision v${a.version}` : a.kind === 'final' ? `Final close-off v${a.version}` : `Preview v${a.version}`;
+  const label = a.kind === 'door-test' ? 'Door test list' : a.kind === 'revision' ? `Revision v${a.version}` : a.kind === 'final' ? `Final close-off v${a.version}` : `Preview v${a.version}`;
   const byType = countsByType(a.picked.rows).map(([t, n]) => `<li>${t}: ${n}</li>`).join('');
   const html = `<p>${a.live ? '' : '<strong>TEST MODE: internal recipient only. Not sent to the venue.</strong></p><p>'}
 ${label} for <strong>${a.ev.title}</strong> at ${a.venueName}.</p>
-<ul><li>Doors: ${doorsLocal}</li><li>Report version: ${a.version}</li><li>Total valid tickets: ${a.picked.validTotal}</li>
-<li>Added since last version: ${a.picked.added}</li><li>Revoked since last version: ${a.picked.revoked}</li></ul>
+<ul><li>Doors: ${doorsLocal}</li>${a.kind === 'door-test'
+  ? `<li>Every valid ticket right now, sent on request for a door test. Not part of the scheduled close-off sequence (report_version 0).</li><li>Total valid tickets: ${a.picked.validTotal}</li>`
+  : `<li>Report version: ${a.version}</li><li>Total valid tickets: ${a.picked.validTotal}</li>
+<li>Added since last version: ${a.picked.added}</li><li>Revoked since last version: ${a.picked.revoked}</li>`}</ul>
 <p>Valid tickets in this file by type:</p><ul>${byType || '<li>None</li>'}</ul>
 <p>Import the attached CSV into your scanner as usual. Barcodes are QR codes carrying the <code>barcode</code> value. Rows marked <code>revoked</code> must be refused at the door.</p>
 <p>Please reply to confirm the import. Doorstep operations</p>`;
   const resend = new Resend(e.RESEND_API_KEY);
-  const filename = `doorstep-closeoff-${a.ev.id.slice(0, 8)}-v${a.version}.csv`;
+  const stamp = a.sentAt ? `-${a.sentAt.toISOString().slice(0, 16).replace(/[-:T]/g, '')}` : '';
+  const filename = `doorstep-closeoff-${a.ev.id.slice(0, 8)}-v${a.version}${stamp}.csv`;
   const { data, error } = await resend.emails.send(
     {
       from: e.EMAIL_FROM, to: a.recipients, replyTo: 'partnerships@doorsteptickets.com',
       subject: `${a.live ? '' : '[TEST] '}${label}: ${a.ev.title}, ${a.picked.validTotal} tickets`,
       html, attachments: [{ filename, content: Buffer.from(a.csv).toString('base64') }],
     },
-    { idempotencyKey: `closeoff-${a.ev.id}-v${a.version}` },
+    { idempotencyKey: `closeoff-${a.ev.id}-v${a.version}${stamp}` },
   );
   if (error) return { delivery_status: 'failed' as const, delivery_error: error.message };
   return {

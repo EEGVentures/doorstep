@@ -2,6 +2,7 @@ import { Resend } from 'resend';
 import { env } from '../env.js';
 import { db } from '../supabase.js';
 import { isTemplate, renderEmail, type Brand } from './render.js';
+import { routeEmail } from './routing.js';
 
 export function brand(): Brand {
   const e = env();
@@ -60,17 +61,19 @@ export async function processOutbox(limit = 25) {
     try {
       if (!isTemplate(row.template)) throw new Error(`Unknown template ${row.template}`);
       const msg = renderEmail(row.template, row.payload, brand());
-      const to = e.APP_ENV === 'production' ? row.to_email : e.EMAIL_SANDBOX_TO;
-      if (!resend || !to) {
+      const route = routeEmail({
+        appEnv: e.APP_ENV, customer: row.to_email, subject: msg.subject,
+        sandbox: e.EMAIL_SANDBOX_TO, allowlist: e.EMAIL_TEST_ALLOWLIST, cc: e.EMAIL_TEST_CC,
+      });
+      if (!resend || !route) {
         // No key, or no sandbox inbox outside production: keep it queued for later, do not drop it.
         await db().from('email_outbox').update({ status: 'queued', last_error: 'Held: Resend not configured or no sandbox inbox' }).eq('id', id);
         held++;
         continue;
       }
-      const subject = e.APP_ENV === 'production' ? msg.subject : `[${e.APP_ENV}] ${msg.subject} (for ${row.to_email})`;
       const { data, error: sendErr } = await resend.emails.send(
-        { from: e.EMAIL_FROM, to, replyTo: e.EMAIL_REPLY_TO, subject, html: msg.html, text: msg.text,
-          tags: [{ name: 'template', value: row.template }] },
+        { from: e.EMAIL_FROM, to: route.to, cc: route.cc.length ? route.cc : undefined, replyTo: e.EMAIL_REPLY_TO,
+          subject: route.subject, html: msg.html, text: msg.text, tags: [{ name: 'template', value: row.template }] },
         { idempotencyKey: `outbox-${row.id}` },
       );
       if (sendErr) throw new Error(sendErr.message);

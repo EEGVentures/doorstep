@@ -6,6 +6,8 @@ import { audit, db, requireStaff } from '../server/supabase.js';
 import { stripe } from '../server/stripe.js';
 import { cancelPendingOrderEmails, dateLong, queueEventCancelledEmail, queueEventChangedEmail, queueRefundIssuedEmail, timeOf } from '../server/orders.js';
 import { statementCsv, statementSummary, type LedgerRow } from '../server/partners.js';
+import { sendTestCloseoff } from '../server/closeoff-runner.js';
+import { normaliseDoorCode } from '../server/doorcheck.js';
 
 // Partner link codes come from a cryptographic random source, so nobody can predict or
 // enumerate another partner's link (6 characters from 32 symbols = about 1 billion codes).
@@ -44,13 +46,16 @@ export default handler(['GET', 'POST'], async (req, res) => {
   const adminOnly = () => { if (staff.role !== 'admin') throw new HttpError(403, 'FORBIDDEN', 'Admins only.'); };
 
   if (req.method === 'GET' && action === 'dashboard') {
-    const [links, exceptions, closeoffs] = await Promise.all([
+    const [links, exceptions, closeoffs, upcoming] = await Promise.all([
       db().from('affiliate_link_stats').select('*'),
       db().from('orders').select('id, ref, exception_reason, total_pence, created_at').eq('status', 'exception'),
       db().from('closeoff_reports').select('id, event_id, version, kind, delivery_status, delivered_at, acknowledged_at, valid_total, event:events(title, doors_at)')
         .is('acknowledged_at', null).in('kind', ['final', 'revision']).order('generated_at', { ascending: false }).limit(50),
+      // For door tests: events from 12 hours ago onwards, soonest first.
+      db().from('events').select('id, title, doors_at, status, venue:venues(name, city)')
+        .gte('doors_at', new Date(Date.now() - 12 * 3600_000).toISOString()).neq('status', 'cancelled').order('doors_at').limit(60),
     ]);
-    return { affiliateLinks: links.data, orderExceptions: exceptions.data, closeoffsAwaitingAck: closeoffs.data };
+    return { affiliateLinks: links.data, orderExceptions: exceptions.data, closeoffsAwaitingAck: closeoffs.data, upcomingEvents: upcoming.data };
   }
 
   if (req.method === 'GET' && action === 'partner-statement') {
@@ -181,6 +186,28 @@ export default handler(['GET', 'POST'], async (req, res) => {
       if (error) throw error;
       await audit(staff.id, 'affiliate_link.create', 'affiliate_link', data.id, { code });
       return { ...data, url: `${process.env.SITE_URL ?? ''}/go/${code}` };
+    }
+    case 'door-test-closeoff': {
+      // Emails the event's current valid tickets as the standard close-off CSV, now, to the internal
+      // test recipients only (never the venue). For door tests before the scheduled reports run.
+      const b = bodyOf(req, z.object({ eventId: z.string().uuid() }).parse);
+      const r = await sendTestCloseoff(b.eventId);
+      await audit(staff.id, 'closeoff.door_test', 'event', b.eventId, { valid: r.valid, delivery: r.delivery_status });
+      return r;
+    }
+    case 'check-pass': {
+      // Looks up a door pass code typed or scanned at the door. The code itself is never logged or audited.
+      const b = bodyOf(req, z.object({ code: z.string().max(64) }).parse);
+      const code = normaliseDoorCode(b.code);
+      if (!code) return { found: false, reason: 'not_a_doorstep_code' };
+      const { data: bc } = await db().from('ticket_barcodes').select('ticket_id').eq('barcode', code).maybeSingle();
+      if (!bc) return { found: false, reason: 'unknown_code' };
+      const { data: t, error } = await db().from('tickets')
+        .select('id, status, revoked_reason, holder_first_name, holder_last_name, ticket_type:ticket_types(name), order:orders(ref), event:events(title, doors_at, venue:venues(name, city))')
+        .eq('id', bc.ticket_id).single();
+      if (error) throw error;
+      await audit(staff.id, 'ticket.door_check', 'ticket', t.id, { status: t.status });
+      return { found: true, ticket: t };
     }
     case 'ack-closeoff': {
       const b = bodyOf(req, z.object({ reportId: z.string().uuid(), note: z.string().min(3).max(500) }).parse);
