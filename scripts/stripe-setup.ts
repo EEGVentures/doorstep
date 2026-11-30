@@ -1,5 +1,7 @@
 // One-off Stripe setup in TEST mode: the webhook endpoint for ticket payments. No subscriptions (model change, 24 Nov 2026).
-// Safe to run again: it finds an existing endpoint by URL and updates its events.
+// Safe to run again: it finds an existing endpoint by URL and updates its events. It also archives the
+// old membership product and its monthly/annual prices if an earlier version of this script made them,
+// so nothing in the account can start a subscription.
 // Usage: STRIPE_SECRET_KEY=sk_test_... SITE_URL=https://<stable test URL> npm run stripe:setup
 import Stripe from 'stripe';
 
@@ -11,10 +13,24 @@ if (!key.startsWith('sk_test_')) {
 const site = process.env.SITE_URL;
 const stripe = new Stripe(key);
 
+// No subscriptions (24 Nov 2026). Archive anything the old membership setup created (archived, not deleted,
+// so Stripe's history stays intact).
+for await (const product of stripe.products.list({ active: true, limit: 100 })) {
+  if (product.metadata?.doorstep !== 'membership') continue;
+  for await (const price of stripe.prices.list({ product: product.id, active: true, limit: 100 })) {
+    await stripe.prices.update(price.id, { active: false });
+    console.log(`Archived membership price ${price.id}`);
+  }
+  await stripe.products.update(product.id, { active: false });
+  console.log(`Archived membership product ${product.id}`);
+}
+const subs = await stripe.subscriptions.list({ status: 'active', limit: 1 });
+if (subs.data.length > 0) console.warn('Note: this TEST account still has active subscriptions. Cancel them in the Stripe dashboard; Doorstep no longer uses them.');
+
 if (site) {
   const url = `${site.replace(/\/$/, '')}/api/webhooks/stripe`;
   const events: Stripe.WebhookEndpointCreateParams.EnabledEvent[] = [
-    'checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.expired',
+    'checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'checkout.session.expired',
     'charge.refunded',
   ];
   const hooks = await stripe.webhookEndpoints.list({ limit: 100 });

@@ -10,7 +10,9 @@ Purpose: fix what we can before the focused security test (about £2,000), so th
   Barcodes are readable only by the owner from 48 hours before doors. Payments, stock, refunds and
   partner data are server-only. Guests cannot read private tables at all once PR #1 is merged.
 - **The admin (service role) key is server-only.** Only `VITE_SUPABASE_URL` and the publishable key go to the browser.
-- **Stripe webhook checks Stripe's signature** on the raw body and processes each event once.
+- **Stripe webhook checks Stripe's signature** on the raw body and processes each event once. Since 30 Nov 2026 it also
+  refuses live-mode events while `ALLOW_LIVE_PAYMENTS` is off, and the database only completes an order from its own
+  Checkout page, in GBP, for the exact total (`fulfil_paid_checkout()`); anything else is an exception with no tickets.
 - **No secrets in Git**, in any branch or in history. `.env` files are ignored.
 - **Order refs and barcodes are cryptographically random**, so they cannot be guessed in sequence.
 - **Preview deployments are behind Vercel sign-in.** Only the real domain will be public.
