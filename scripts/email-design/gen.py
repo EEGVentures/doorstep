@@ -14,7 +14,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 INK, CANVAS, MUTED, LINE, CORAL, AMBER = '#1A1030', '#FCFAF8', '#655E6B', '#E6DFDC', '#FF5A5F', '#FF8A3D'
 SANS = "'Inter',Arial,Helvetica,sans-serif"
 DISP = "'Poppins',Arial,Helvetica,sans-serif"
-PASS_LINE = 'Your digital ticket, in the Doorstep app and Apple Wallet.'
+PASS_LINE = 'Your digital ticket, in the Doorstep app, Apple Wallet and Google Wallet.'
 T = 'role="presentation" cellpadding="0" cellspacing="0" border="0"'
 
 
@@ -166,7 +166,7 @@ def footer(reason, supa=False):
            f'background-position:0 94%;padding-bottom:2px;background-size:100% 4px">on your Doorstep.</span>')
     return f'''<tr><td style="padding:28px 6px 6px;font-family:{DISP};font-size:18px;font-weight:600;color:{INK}">{tag}</td></tr>
 <tr><td style="padding:0 6px 24px;font-family:{SANS};font-size:13px;line-height:1.55;color:{MUTED}">
-<p style="margin:0 0 8px">Stuck on something? Just reply, or write to <a href="mailto:support@doorsteptickets.com" style="color:{INK}">support@doorsteptickets.com</a>. Our support team, helped by AI, will get back to you, and a real person is always on hand.</p>
+<p style="margin:0 0 8px">Stuck on something? Just reply, or write to <a href="mailto:support@doorsteptickets.com" style="color:{INK}">support@doorsteptickets.com</a>. Our team will get back to you.</p>
 <p style="margin:0 0 8px">{reason}</p>
 <p style="margin:0">{company}</p></td></tr></table></td></tr></table></body></html>
 '''
@@ -194,12 +194,13 @@ E['welcome'] = email(
 
 # 2. Order confirmed ----------------------------------------------------------------------------------------
 E['order-confirmed'] = email(
-    'Booked. Your door passes are ready now, in the app and Apple Wallet.', 'Order {{order_ref}}',
+    'Booked. Your door passes are ready now, in the app, Apple Wallet and Google Wallet.', 'Order {{order_ref}}',
     glass_hero('You’re going', '{{event_name}}', '{{event_date_short}} · Doors {{doors_time}} · {{venue_name}}, {{venue_area}}')
     + row(h1('Booked. Your door passes are ' + hl('ready now.'), 32, 10)
           + p(f'Good choice, {{{{first_name}}}}. {PASS_LINE} Show it at the door and you’re in.', 16, MUTED, 18)
           + image(asset('pass-ready.gif'), 'Your door pass is ready in the Doorstep app', '{{tickets_url}}', 536, 18)
-          + buttons(button('View my door passes', '{{tickets_url}}'), button2('Add to Apple Wallet', '{{wallet_url}}'), mt=18)
+          + buttons(button('View my door passes', '{{tickets_url}}'), mt=18)
+          + buttons(button2('Add to Apple Wallet', '{{wallet_url}}'), button2('Add to Google Wallet', '{{google_wallet_url}}'), mt=0)
           + stub()
           + f'''<table {T} width="100%" style="margin:0 0 18px;font-family:{SANS};font-size:15px;line-height:1.5;color:{INK}">
 <tr><td style="padding:10px 0;color:{MUTED}">{{{{qty}}}} × {{{{ticket_type}}}} at {{{{unit_price}}}}</td><td align="right" style="padding:10px 0">{{{{line_total}}}}</td></tr>
@@ -208,26 +209,10 @@ E['order-confirmed'] = email(
 <tr><td colspan="2" style="padding:2px 0 0;font-size:13px;color:{MUTED}">Paid with {{{{payment_method}}}}</td></tr></table>'''
           + f'<p style="margin:6px 0 10px;font-family:{DISP};font-size:20px;font-weight:600;color:{INK}">What happens next</p>'
           + steps([('Booked', 'Today. You’re all set.', True),
-                   ('Door passes ready', 'Now, in the app and Apple Wallet.', True),
-                   ('Doors open', '{{doors_time}}, {{event_date}}. We’ll send a reminder the day before.', False)])
+                   ('Door passes ready', 'Now, in the app, Apple Wallet and Google Wallet.', True),
+                   ('Doors open', '{{doors_time}}, {{event_date}}. Show your door pass at the door.', False)])
           + p(f'<a href="{{{{calendar_url}}}}" style="color:{INK};font-weight:600">Add it to your calendar</a> · Plans changed? Here’s our <a href="{{{{refund_policy_url}}}}" style="color:{INK}">refund policy</a>.', 14, MUTED, 0)
           + signoff('See you out there') + '<div style="height:30px"></div>', '30px 32px 0'),
-    'You’re getting this because you booked tickets on Doorstep.')
-
-# 3. Day-before reminder ------------------------------------------------------------------------------------
-E['event-reminder'] = email(
-    'Doors open at {{doors_time}} on {{event_day}}. Your door passes are ready in the app.', 'See you soon',
-    glass_hero('Tomorrow · Doors {{doors_time}}', 'See you {{event_day}}', '{{event_name}} · {{venue_name}}, {{venue_area}}')
-    + row(h1('Your night out is ' + hl('nearly here.'), 32, 10)
-          + p(f'Your door passes are ready to go. {PASS_LINE}', 16, MUTED, 18)
-          + buttons(button('View my door passes', '{{tickets_url}}'), button2('Add to Apple Wallet', '{{wallet_url}}'), mt=4)
-          + f'<p style="margin:14px 0 12px;font-family:{DISP};font-size:20px;font-weight:600;color:{INK}">Plan your night</p>'
-          + bento(
-              [tile('Doors', '{{doors_time}}, {{event_date}}'),
-               tile('Getting there', f'{{{{venue_name}}}}, {{{{venue_address}}}}<br><a href="{{{{maps_url}}}}" style="color:{INK};font-weight:600">Open in Maps</a>')],
-              [tile('At the door', 'Screen brightness up, door pass open. Each pass scans once.'),
-               tile('Your door passes', '{{qty}} × {{ticket_type}}<br>Order {{order_ref}}')])
-          + signoff('Have a brilliant night') + '<div style="height:30px"></div>', '30px 32px 0'),
     'You’re getting this because you booked tickets on Doorstep.')
 
 # 4. Event cancelled ----------------------------------------------------------------------------------------
