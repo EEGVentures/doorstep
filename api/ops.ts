@@ -5,6 +5,7 @@ import { bodyOf, fromDbError, handler, HttpError } from '../server/http.js';
 import { audit, db, requireStaff } from '../server/supabase.js';
 import { stripe } from '../server/stripe.js';
 import { cancelPendingOrderEmails, dateLong, queueEventCancelledEmail, queueEventChangedEmail, queueRefundIssuedEmail, timeOf } from '../server/orders.js';
+import { cancellationRefundPence } from '../server/refunds.js';
 import { statementCsv, statementSummary, type LedgerRow } from '../server/partners.js';
 
 // Partner link codes come from a cryptographic random source, so nobody can predict or
@@ -22,7 +23,9 @@ async function refundOrder(orderId: string, reason: string, actor: string) {
   if (!['paid', 'partially_refunded', 'exception'].includes(o.status) || !o.stripe_payment_intent_id) {
     throw new HttpError(409, 'NOT_REFUNDABLE', `Order ${o.ref} cannot be refunded (status ${o.status}).`);
   }
-  const amount = o.total_pence - o.refunded_pence; // full refund including booking fee (drafted policy, to confirm)
+  // 100% of what the customer paid, booking fee included (Richard and Nathan, 30 Nov 2026).
+  const amount = cancellationRefundPence(o);
+  if (amount === 0) throw new HttpError(409, 'NOT_REFUNDABLE', `Order ${o.ref} has already been refunded in full.`);
   const refund = await stripe().refunds.create(
     { payment_intent: o.stripe_payment_intent_id, amount, metadata: { order_id: o.id, reason } },
     { idempotencyKey: `refund-${o.id}-${o.refunded_pence}` },

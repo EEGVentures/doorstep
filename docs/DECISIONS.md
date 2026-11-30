@@ -1,4 +1,4 @@
-# Open decisions (as of 24 Nov 2026)
+# Open decisions (as of 30 Nov 2026)
 
 The code runs with the defaults shown, so none of these blocks Friday.
 
@@ -6,7 +6,7 @@ The code runs with the defaults shown, so none of these blocks Friday.
 | --- | --- | --- | --- |
 | 1 | ~~Monthly membership price~~ | **Withdrawn 24 Nov 2026: no membership or subscription.** | |
 | 2 | Prices shown to guests (signed out)? | Signed-in only | `prices_public()` + column grant, see `docs/BUYING-AND-PARTNERS.md` |
-| 3 | Booking fee refunded when an event is cancelled? | Yes, full refund including fee | `api/ops.ts` `refundOrder()` |
+| 3 | ~~Booking fee refunded when an event is cancelled?~~ | **Decided 30 Nov 2026 (Richard and Nathan): cancelled events get a 100% refund of everything the customer paid, booking fee included, made automatically. Chargeback risk is carried in the forecasts.** | `server/refunds.ts` `cancellationRefundPence()`, used by `api/ops.ts` `refundOrder()`; page `/legal/refunds` |
 | 4 | ~~Renewal reminder timing~~ | Withdrawn 24 Nov 2026 (no subscriptions). | |
 | 5 | Company footer details for emails | Placeholders | `COMPANY_*` env vars |
 | 6 | Affiliate commission | Not calculated; statements carry the figures | `server/partners.ts` |
@@ -22,7 +22,7 @@ The service emails (ten now that the membership-active and renewal-reminder emai
 | Placeholder | Appears in | Needed from |
 | --- | --- | --- |
 | ~~`{{TBC:membership_price}}`~~ | Withdrawn 24 Nov 2026: no membership. | |
-| `{{TBC:fee_refund_policy}}` | Event cancelled, refund confirmation | Nathan (solicitor review) |
+| ~~`{{TBC:fee_refund_policy}}`~~ | Resolved 30 Nov 2026: full refund, booking fees included. The event-cancelled, event-changed and refund-issued emails already say so. The solicitor still reviews the full terms. | |
 | ~~`{{TBC:renewal_reminder_days}}`~~ | Withdrawn 24 Nov 2026 with the renewal reminder email. | |
 | `{{TBC:company_footer}}` | Every email footer (registered name, number, address) | Nathan, once Doorstep Tickets Ltd details are final |
 
