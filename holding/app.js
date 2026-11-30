@@ -132,7 +132,7 @@
         await new Promise((r) => setTimeout(r, 500));
       } else {
         const res = await fetch('/api/partner', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
-        if (res.status === 429) { say('We’ve had a few messages from you already. Please email partners@doorsteptickets.com instead.'); return; }
+        if (res.status === 429) { say('We’ve had a few messages from you already. Please email partnerships@doorsteptickets.com instead.'); return; }
         if (res.status === 400) { say('Please check your name, email and message, then try again.'); return; }
         ok = res.ok;
       }
@@ -141,7 +141,7 @@
       done.hidden = false;
       done.focus({ preventScroll: true });
     } catch {
-      say('That didn’t send. Please try again, or email partners@doorsteptickets.com.');
+      say('That didn’t send. Please try again, or email partnerships@doorsteptickets.com.');
     } finally {
       button.disabled = false;
       label.textContent = 'Send to our partners team';
