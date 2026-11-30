@@ -2,6 +2,13 @@
 // Anything prefixed VITE_ is bundled into the browser, so secrets never use that prefix.
 import { z } from 'zod';
 
+/** "a@x.com, b@y.com" -> ['a@x.com', 'b@y.com'], lower-cased. */
+export const splitEmails = (v: string | undefined) => (v ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+/** An optional comma-separated list of email addresses; anything that is not an address fails the config check. */
+const emailList = () => z.string().optional()
+  .refine((v) => splitEmails(v).every((a) => z.string().email().safeParse(a).success), 'must be comma-separated email addresses')
+  .transform(splitEmails);
+
 const schema = z.object({
   SITE_URL: z.string().url().default('http://localhost:5173'),
   APP_ENV: z.enum(['development', 'preview', 'production']).default('development'),
@@ -19,6 +26,10 @@ const schema = z.object({
   EMAIL_REPLY_TO: z.string().default('support@doorsteptickets.com'),
   // Outside production, every customer email is redirected here instead.
   EMAIL_SANDBOX_TO: z.string().email().optional(),
+  // Staging door tests: these addresses get their own emails outside production (comma-separated),
+  // and EMAIL_TEST_CC gets a copy of every email sent outside production. Ignored in production.
+  EMAIL_TEST_ALLOWLIST: emailList(),
+  EMAIL_TEST_CC: emailList(),
   EMAIL_ASSET_BASE: z.string().url().optional(),
   COMPANY_LEGAL_NAME: z.string().default('[Company legal name TBC]'),
   COMPANY_NUMBER: z.string().default('[Company number TBC]'),
@@ -26,7 +37,8 @@ const schema = z.object({
 
   // Close-off reports: venues only receive them when this is "true" AND the venue is enabled.
   CLOSEOFF_LIVE_SENDING: z.enum(['true', 'false']).default('false'),
-  CLOSEOFF_TEST_RECIPIENT: z.string().email().optional(),
+  // Internal close-off recipients while live sending is off (comma-separated). Never the venue.
+  CLOSEOFF_TEST_RECIPIENT: emailList(),
 
   CRON_SECRET: z.string().min(16),
 

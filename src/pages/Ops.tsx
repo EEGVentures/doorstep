@@ -2,17 +2,80 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { api } from '@/lib/api';
+import { api, ApiError } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { useProfile } from '@/lib/auth';
-import { pounds2 } from '@/lib/format';
+import { eventDate, eventTime, pounds2 } from '@/lib/format';
 import { Loader, Notice } from '@/components/ui';
 
 type Dash = {
   affiliateLinks: { link_id: string; code: string; partner_id: string; partner_name: string; event_title: string; visits: number; unique_visitors: number; signups: number; paid_orders: number; tickets_sold: number; net_revenue_pence: number; marketing_optins: number }[];
   orderExceptions: { id: string; ref: string; exception_reason: string; total_pence: number }[];
   closeoffsAwaitingAck: { id: string; version: number; kind: string; delivery_status: string; valid_total: number; event: { title: string; doors_at: string } }[];
+  upcomingEvents: { id: string; title: string; doors_at: string; status: string; venue: { name: string; city: string } }[];
 };
+
+type PassCheck =
+  | { found: false; reason: 'not_a_doorstep_code' | 'unknown_code' }
+  | { found: true; ticket: { status: 'valid' | 'revoked'; revoked_reason: string | null; holder_first_name: string | null; holder_last_name: string | null;
+      ticket_type: { name: string }; order: { ref: string }; event: { title: string; doors_at: string; venue: { name: string; city: string } } } };
+
+/** Door tests: send the barcode list for an event to the internal test inbox now, and check a pass code by hand. */
+function DoorTests({ events }: { events: Dash['upcomingEvents'] }) {
+  const [eventId, setEventId] = useState(events[0]?.id ?? '');
+  const [sendMsg, setSendMsg] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [code, setCode] = useState('');
+  const [check, setCheck] = useState<PassCheck | null>(null);
+
+  async function sendList() {
+    setBusy(true); setSendMsg(null);
+    try {
+      const r = await api<{ delivery_status: string; valid: number; recipients: string[]; delivery_error?: string }>('ops?action=door-test-closeoff', { body: { eventId } });
+      if (r.delivery_status === 'held_test_mode') setSendMsg({ tone: 'success', text: `Sent ${r.valid} valid ticket${r.valid === 1 ? '' : 's'} to ${r.recipients.join(', ')}. The venue was not emailed.` });
+      else if (r.delivery_status === 'skipped_no_recipient') setSendMsg({ tone: 'error', text: 'No test inbox is set (CLOSEOFF_TEST_RECIPIENT in Vercel).' });
+      else setSendMsg({ tone: 'error', text: `Not sent: ${r.delivery_error ?? r.delivery_status}` });
+    } catch (e) {
+      setSendMsg({ tone: 'error', text: e instanceof ApiError ? e.message : 'Could not send. Try again.' });
+    } finally { setBusy(false); }
+  }
+  async function checkPass(e: React.FormEvent) {
+    e.preventDefault(); setCheck(null);
+    setCheck(await api<PassCheck>('ops?action=check-pass', { body: { code } }));
+  }
+
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xl font-semibold">Door tests</h2>
+      <div className="card space-y-3 p-4">
+        <p className="text-sm text-muted">Emails this event’s valid tickets as the standard close-off CSV, now, to the internal test inbox only. Hand the file to the box office to load into their scanner. The scheduled reports carry on as normal.</p>
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="min-w-[16rem] flex-1">
+            <label className="label" htmlFor="dt-event">Event</label>
+            <select id="dt-event" className="field" value={eventId} onChange={(e) => setEventId(e.target.value)}>
+              {events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title} · {ev.venue.name}, {ev.venue.city} · {eventDate(ev.doors_at)} doors {eventTime(ev.doors_at)}</option>)}
+            </select>
+          </div>
+          <button className="btn-secondary" disabled={!eventId || busy} onClick={sendList}>{busy ? 'Sending…' : 'Email barcode list to test inbox'}</button>
+        </div>
+        {sendMsg && <Notice tone={sendMsg.tone}>{sendMsg.text}</Notice>}
+      </div>
+      <form className="card space-y-3 p-4" onSubmit={checkPass}>
+        <label className="label" htmlFor="dt-code">Check a door pass code</label>
+        <div className="flex flex-wrap gap-3">
+          <input id="dt-code" className="field flex-1 font-mono uppercase" autoComplete="off" autoCapitalize="characters" spellCheck={false}
+            placeholder="12 characters, e.g. from a scanner" value={code} onChange={(e) => setCode(e.target.value)} />
+          <button className="btn-secondary" disabled={!code.trim()}>Check</button>
+        </div>
+        {check && (!check.found
+          ? <Notice tone="error">{check.reason === 'unknown_code' ? 'Not a Doorstep ticket. Refuse entry.' : 'That isn’t a Doorstep code (12 letters and numbers).'}</Notice>
+          : check.ticket.status === 'valid'
+            ? <Notice tone="success"><strong>Valid.</strong> {check.ticket.event.title}, {check.ticket.event.venue.name} · {eventDate(check.ticket.event.doors_at)} · {check.ticket.ticket_type.name} · {[check.ticket.holder_first_name, check.ticket.holder_last_name].filter(Boolean).join(' ') || 'No name'} · order {check.ticket.order.ref}</Notice>
+            : <Notice tone="error"><strong>Revoked. Refuse entry.</strong> {check.ticket.revoked_reason ?? ''} ({check.ticket.event.title}, order {check.ticket.order.ref})</Notice>)}
+      </form>
+    </section>
+  );
+}
 
 export default function Ops() {
   const profile = useProfile();
@@ -50,7 +113,7 @@ export default function Ops() {
           <h2 className="text-xl font-semibold">Partner links</h2>
           <div className="overflow-x-auto card">
             <table className="w-full text-sm">
-              <thead className="text-left text-muted"><tr>{['Partner', 'Event', 'Code', 'Visits', 'Unique', 'Sign-ups', 'Opted in', 'Orders', 'Tickets', 'Net sales', 'Became members'].map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
+              <thead className="text-left text-muted"><tr>{['Partner', 'Event', 'Code', 'Visits', 'Unique', 'Sign-ups', 'Opted in', 'Orders', 'Tickets', 'Net sales'].map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
               <tbody>{q.data.affiliateLinks.map((l) => (
                 <tr key={l.link_id} className="border-t border-line">
                   <td className="px-3 py-2">{l.partner_name}</td><td className="px-3 py-2">{l.event_title}</td><td className="px-3 py-2 font-mono">{l.code}</td>
@@ -66,6 +129,7 @@ export default function Ops() {
             {partners.map(([id, name]) => <button key={id} className="btn-secondary" onClick={() => statement(id, name)}>Statement: {name}</button>)}
           </div>
         </section>
+        <DoorTests events={q.data.upcomingEvents ?? []} />
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">Close-offs waiting for venue confirmation</h2>
           {q.data.closeoffsAwaitingAck.length === 0 ? <p className="text-muted">None.</p> : (
