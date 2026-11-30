@@ -34,4 +34,10 @@ echo "test    supabase/sample-events.sql"
 $PSQL -f "$ROOT/supabase/sample-events.sql" >/dev/null
 [ "$($PSQL -At -c "select string_agg(distinct flag, ',' order by flag) from event_listings where slug like 'sample-%'")" = "last_few,new,selling_fast" ] \
   || { echo "sample events do not show all three flags"; exit 1; }
+# The staging door-test tickets must load against the sample events, twice without doubling up,
+# and a free order on one must issue passes with no payment.
+echo "test    supabase/door-test-tickets.sql"
+$PSQL -f "$ROOT/supabase/door-test-tickets.sql" >/dev/null
+$PSQL -f "$ROOT/supabase/door-test-tickets.sql" >/dev/null
+$PSQL -f "$ROOT/tests/db/door_test_tickets_check.sql"
 echo "database tests passed"

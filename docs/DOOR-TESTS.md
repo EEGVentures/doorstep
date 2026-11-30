@@ -2,6 +2,16 @@
 
 Ken makes test purchases on upcoming gigs, gets his order email, and checks that the door pass scans at the venue, with Nathan copied in (30 Nov 2026 meeting). Everything here is Stripe **test mode** and staging only: no real money moves and no venue is emailed by the system.
 
+## Before Stripe is connected: free door-test tickets
+
+Stripe keys are optional. Without them, paid checkout, refunds and the Stripe webhook answer "Card payments are not switched on yet", and everything else runs (sign-up, free orders, wallet, emails, close-offs). So door tests can start now:
+
+1. Paste `supabase/door-test-tickets.sql` into the staging Supabase SQL editor (project files: `migration-morning/9-paste-into-supabase-door-test-tickets.sql`). It adds a £0 **Door test (free)** ticket (2 per order, 10 per show) to every upcoming show, reopens sold-out sample shows, and lists what it added.
+2. In Vercel (project `doorstep`, Production and Preview) set `SITE_URL`, `APP_ENV=preview`, `EMAIL_TEST_ALLOWLIST`, `EMAIL_TEST_CC` and `CLOSEOFF_TEST_RECIPIENT` (values in the table below), then redeploy.
+3. Ken picks **Door test (free)** on the show page. No payment page appears: the passes are issued at once and the order email follows within 5 minutes. Steps 3 to 6 below are the same.
+
+Refund tests need Stripe. To remove the free tickets afterwards: `update public.ticket_types set active = false where name = 'Door test (free)';`
+
 ## What happens in a test
 
 1. Ken signs in on staging and buys tickets for the gig with a Stripe test card (`4242 4242 4242 4242`, any future expiry, any CVC, any postcode).

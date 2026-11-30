@@ -52,3 +52,17 @@ describe('test inbox settings', () => {
     expect(() => withEnv({ EMAIL_TEST_CC: 'nathan@example.com, venue box office' })).toThrow(/EMAIL_TEST_CC/);
   });
 });
+
+describe('staging without Stripe', () => {
+  it('starts without Stripe keys, so free door tests and emails still run', async () => {
+    const saved = { ...process.env };
+    for (const k of ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET']) delete process.env[k];
+    Object.assign(process.env, { SUPABASE_URL: 'https://x.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'k'.repeat(30), CRON_SECRET: 'c'.repeat(20) });
+    resetEnvCache();
+    try {
+      expect(env().STRIPE_SECRET_KEY).toBeUndefined();
+      const { stripe } = await import('../../server/stripe.js');
+      expect(() => stripe()).toThrow(/not switched on/);
+    } finally { process.env = saved; resetEnvCache(); }
+  });
+});

@@ -14,9 +14,11 @@ export const config = { api: { bodyParser: false } };
 export default handler(['POST'], async (req, res) => {
   const sig = req.headers['stripe-signature'];
   if (typeof sig !== 'string') throw new HttpError(400, 'NO_SIGNATURE', 'Missing signature');
+  const secret = env().STRIPE_WEBHOOK_SECRET;
+  if (!secret) throw new HttpError(503, 'PAYMENTS_OFF', 'Webhook not configured');
   let event: Stripe.Event;
   try {
-    event = stripe().webhooks.constructEvent(await rawBody(req), sig, env().STRIPE_WEBHOOK_SECRET);
+    event = stripe().webhooks.constructEvent(await rawBody(req), sig, secret);
   } catch {
     throw new HttpError(400, 'BAD_SIGNATURE', 'Signature check failed');
   }
