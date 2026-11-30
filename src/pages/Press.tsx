@@ -25,7 +25,7 @@ export default function Press() {
         </div>
         <div>
           <h2 className="text-lg font-semibold">Partnerships</h2>
-          <p className="mt-2"><a className="link" href="mailto:partners@doorsteptickets.com">partners@doorsteptickets.com</a></p>
+          <p className="mt-2"><a className="link" href="mailto:partnerships@doorsteptickets.com">partnerships@doorsteptickets.com</a></p>
           <p className="mt-1 text-sm text-muted">Venues, promoters and member organisations.</p>
         </div>
       </section>

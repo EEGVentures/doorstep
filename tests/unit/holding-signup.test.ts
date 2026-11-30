@@ -113,13 +113,13 @@ describe('holding page /api/partner', () => {
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
   const enquiry = { role: 'venue', name: 'Alex <b>', email: 'alex@venue.example', company: 'The Hall', message: 'Hi\nWe have seats.', website: '', elapsed_ms: 9000 };
 
-  it('emails partners@ with reply-to set to the enquirer and escapes their text', async () => {
+  it('emails partnerships@ with reply-to set to the enquirer and escapes their text', async () => {
     const f = fakeResend(); vi.stubGlobal('fetch', f);
     const res = mkRes();
     await partner(req(enquiry), res);
     expect(res.statusCode).toBe(200);
     const mail = JSON.parse(String((calls(f, '/emails')[0][1] as RequestInit).body));
-    expect(mail.to).toEqual(['partners@doorsteptickets.com']);
+    expect(mail.to).toEqual(['partnerships@doorsteptickets.com']);
     expect(mail.reply_to).toBe('alex@venue.example');
     expect(mail.subject).toBe('Venue enquiry: The Hall');
     expect(mail.html).toContain('Alex &lt;b&gt;');

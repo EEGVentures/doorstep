@@ -1,7 +1,7 @@
 # Doorstep holding page (doorsteptickets.com until launch)
 
 A standalone pre-launch page: "Good nights out, on your Doorstep.", a small app mock-up, **Launching February 2027**,
-a first-access email sign-up, and a separate route for event promoters and venues (partners@doorsteptickets.com).
+a first-access email sign-up, and a separate route for event promoters and venues (partnerships@doorsteptickets.com).
 It is deliberately separate from the app rebuild in the rest of this repo. No build step, no dependencies.
 
 ```
@@ -21,7 +21,7 @@ holding/
   they ticked the unticked marketing box). Segments are created automatically on first use. New contacts get one
   confirmation email from `Doorstep <tickets@doorsteptickets.com>`, reply-to `support@`. Someone already on the list
   is never emailed twice.
-- `POST /api/partner`: promoter / venue enquiries are emailed to `partners@doorsteptickets.com` (override with
+- `POST /api/partner`: promoter / venue enquiries are emailed to `partnerships@doorsteptickets.com` (override with
   `PARTNERS_TO`) with reply-to set to the enquirer. No auto-reply.
 - Optional consent record in Supabase (`public.launch_signups`, migration `20261124130000_launch_signups.sql`) when
   `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set.

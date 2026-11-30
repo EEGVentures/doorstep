@@ -1,4 +1,4 @@
-// POST /api/partner: promoter / venue enquiry. Emails the team at PARTNERS_TO (default partners@doorsteptickets.com)
+// POST /api/partner: promoter / venue enquiry. Emails the team at PARTNERS_TO (default partnerships@doorsteptickets.com)
 // with reply-to set to the enquirer, so a reply goes straight back to them. No auto-reply (that could be abused
 // to send mail to strangers). Env: RESEND_API_KEY, optional PARTNERS_TO, HOLDING_PREVIEW=1 for a demo.
 import { isPreview, send, sameOrigin, readBody, looksLikeBot, ipHash, overLimit, clean, escapeHtml, resend, EMAIL_RE } from './_lib.js';
@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     return send(res, 503, { error: 'unavailable' });
   }
 
-  const to = process.env.PARTNERS_TO || 'partners@doorsteptickets.com';
+  const to = process.env.PARTNERS_TO || 'partnerships@doorsteptickets.com';
   const subject = `${ROLES[role]} enquiry: ${company || name}`.slice(0, 150);
   const rows = [['Name', name], ['Email', email], ['Company or venue', company || '(not given)'], ['They are', ROLES[role]]];
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1a1030">
