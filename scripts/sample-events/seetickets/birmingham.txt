@@ -1,0 +1,34 @@
+Music~Evergrey~2026-11-26 18:30~Asylum~38-43 Hampton St~Birmingham~B19 3LS~52.48844~-1.90239~tour/evergrey-17063270-300x300.jpg~28.15~0
+Music~Fat Dog~2026-11-26 19:00~O2 Institute~78 Digbeth High Street~Birmingham~B5 6DY~52.47575~-1.88755~tour/1f76ca5d-77c3-40df-b441-cf2b0e58e366.jpg~30.1~0
+Music~Grief Ritual~2026-11-26 19:00~The Flapper~Cambrian Wharf, Kingston Row~Birmingham~B1 2NU~52.48018~-1.91247~grief-ritual-260701184-300x300.png~11~0
+Music~Insecure Men~2026-11-26 19:30~The Hare And Hounds~106 High St, Kings Heath~Birmingham~B14 7JZ~52.43585~-1.89299~tour/e2d30707-d8b3-44e7-ae22-ecbb7b4c0512.jpg~19.85~0
+Music~Gareth~2026-11-27 18:00~O2 Institute2~78 Digbeth High St~Birmingham~B5 6DY~52.47575~-1.88755~tour/gareth-2147381312-300x300.jpg~22.55~0
+Music~Still In Love~2026-11-27 19:00~The Flapper~Cambrian Wharf, Kingston Row~Birmingham~B1 2NU~52.48018~-1.91247~tour/3d7c894a-92e2-4464-8c27-fd3175e4dffb.jpg~14.1~0
+Music~Wheezer: Pinkerton 30th Anniversary~2026-11-27 19:00~The Flapper~Cambrian Wharf, Kingston Row~Birmingham~B1 2NU~52.48018~-1.91247~tour/dcfcffca-a508-4e14-b155-9ca3976c374b.jpg~13.75~0
+Club nights~Adam F (Live): Circles Revisited Tour~2026-11-28 19:30~The Castle and Falcon~402 Moseley Rd~Birmingham~B12 9AT~52.45998~-1.88434~tour/adam-f--1795763730-300x300.jpg~22~0
+Club nights~Queen Tribute Night - Longbridge~2026-12-05 19:00~The Austin Sports and Social Club~30 Tessall Lane~Birmingham~B31 2SF~52.39946~-1.98186~tour/382f4341-84a1-4a32-b0fe-2efa1fa138ca.jpg~22~0
+Club nights~Warning~2026-12-06 19:00~The Castle and Falcon~402 Moseley Rd~Birmingham~B12 9AT~52.45998~-1.88434~tour/78443b06-67bd-4ca1-9bc7-f34480bdd610.jpg~26.65~0
+Music~Gabriella Cilmi~2026-11-26 19:00~Dead Wax Digbeth~28 Adderley Street~Birmingham~B9 4ED~52.47472~-1.87920~tour/gabriella-cilmi--295212746-300x300.png~17.6~0
+Comedy~Mark Simmons: Jest to Impress (14+)~2026-11-26 18:45~The Glee Club~The Arcadian, 70 Hurst Street~Birmingham~B5 4TD~52.47453~-1.89661~tour/mark-simmons-jest-to-impress-14---953198855-300x300.jpg~22~1
+Comedy~Michael Akadiri: Don't Call Me Uncle! (16+)~2026-11-27 20:15~The Glee Club~The Arcadian, 70 Hurst Street~Birmingham~B5 4TD~52.47453~-1.89661~tour/michael-akadiri-don-t-call-me-uncle-16---1034313964-300x300.jpg~18.7~0
+Comedy~Flo & Joan: With Feeling~2026-12-03 19:00~Birmingham Town Hall~Victoria Square~Birmingham~B3 3DQ~52.47887~-1.91079~tour/flo-joan-1071709906-300x300.jpg~31.36~0
+Comedy~Christmas Comedy Special~2026-12-05 18:45~Just the Tonic at Rosie's~259-262 Broad St~Birmingham~B1 2HF~52.47722~-1.91104~show/bf9e96ae-34c8-400d-b323-cf1f451d9e92.jpg~22~0
+Theatre~Countess Luann~2027-02-06 19:00~O2 Institute~78 Digbeth High Street~Birmingham~B5 6DY~52.47575~-1.88755~tour/countess-luann--1496898707-300x300.jpg~53.95~0
+Jazz & Blues~When Rivers Meet~2026-11-28 18:00~Asylum~38-43 Hampton St~Birmingham~B19 3LS~52.48844~-1.90239~when-rivers-meet-10535094-300x300.jpg~30.8~0
+Jazz & Blues~Blue Nation: Headline Tour~2026-11-28 19:30~The Crossing~1 Milk Street, Digbeth~Birmingham~B5 5SU~52.47546~-1.88575~tour/0a65a78b-2de6-4acd-8680-a4c410badd36.jpg~22~0
+Classical~Beethoven's Moonlight Sonata by Candlelight~2026-12-19 16:45~Birmingham Cathedral~Colmore Row~Birmingham~B3 2QB~52.48118~-1.89917~3439851--1687332157-300x300.png~27.5~0
+Classical~Viennese Christmas Spectacular~2026-12-19 18:45~Birmingham Cathedral~Colmore Row~Birmingham~B3 2QB~52.48118~-1.89917~/--1259544845-300x300.jpg~27.5~0
+Family~Christmas Lunchtime Family Comedy Show (5+)~2026-12-20 12:00~The Glee Club~The Arcadian, 70 Hurst Street~Birmingham~B5 4TD~52.47453~-1.89661~tour/3088ef24-15dd-402d-8a69-ff6423ae3e3b.jpg~15.4~0
+Talks~Wolfgang Flür (ex-Kraftwerk): Talk, Q&A and Live~2027-04-08 17:30~The Castle and Falcon~402 Moseley Rd~Birmingham~B12 9AT~52.45998~-1.88434~show/31da9536-c883-429f-b204-d52e655048b1.jpg~37.8~0
+Talks~An Audience With Rusty Egan~2027-04-11 16:00~The Castle and Falcon~402 Moseley Rd~Birmingham~B12 9AT~52.45998~-1.88434~tour/f47d5ce2-04e1-437a-93b7-ac91ce52c4d0.jpg~22~0
+Music~Jasper Hodges~2026-11-27 19:30~The Sunflower Lounge~76 Smallbrook Queensway~Birmingham~B5 4EG~52.47633~-1.89771~tour/jasper-hodges-1049687903-300x300.jpg~14.85~0
+Music~Scott Matthews~2026-11-27 19:30~Birmingham Town Hall~Victoria Square~Birmingham~B3 3DQ~52.47887~-1.91079~show/c1c0caad-36b4-4cce-b6da-727f93fee4df.jpg~37.8~0
+Music~Charlie Dore: Still Curious~2026-11-28 17:30~The Glee Club~The Arcadian, 70 Hurst Street~Birmingham~B5 4TD~52.47453~-1.89661~tour/fcc11428-7048-4ba5-ac13-546fe3959b4d.jpg~16.5~0
+Music~Squeeze Plus Very Special Guest Billy Bragg~2026-11-28 18:00~Utilita Arena~King Edwards Road~Birmingham~B1 2AA~52.47992~-1.91491~tour/squeeze--1793165610-300x300.png~40.45~0
+Music~Take Me Back Tour 2026~2026-11-28 18:00~Mama Roux's~23 Lower Trinity Street~Birmingham~B9 4AG~52.47517~-1.88185~tour/157cfa0a-5c22-42a7-98b6-3074025731f7.jpg~16.9~0
+Music~Phoebe Bridgers~2026-11-28 18:30~bp pulse LIVE~Perimeter Road, NEC~Birmingham~B40 1NT~52.45305~-1.72006~tour/30535fa2-b67e-440f-9cb6-a5fe8a09c851.jpg~~0
+Music~Bleachers~2026-11-28 19:00~O2 Academy Birmingham~16-18 Horsefair, Bristol Street~Birmingham~B1 1DB~52.47327~-1.90020~tour/bleachers-1685667207-300x300.jpg~46.75~0
+Comedy~JTT Comedy Special with Sara Pascoe~2026-11-28 18:45~Just the Tonic at Rosie's~259-262 Broad St~Birmingham~B1 2HF~52.47722~-1.91104~tour/8bd8ec1a-acbd-4de2-98b8-71d8ed5093bb.jpg~23.1~0
+Comedy~Live At Christmas With Fern Brady & More~2026-12-09 19:00~Birmingham Town Hall~Victoria Square~Birmingham~B3 3DQ~52.47887~-1.91079~tour/2d374806-f596-448f-b80f-afd1b666e832.jpg~30.25~1
+Comedy~All Killa No Filla: Live At Christmas!~2026-12-09 19:30~The Alexandra~Suffolk Street Queensway~Birmingham~B5 4DS~52.47614~-1.90122~tour/a916e039-c59b-48fc-b14d-0c763ac1f666.jpg~33.9~0
+Theatre~The Lord of the Rings: The Fellowship of the Ring in Concert~2026-12-19 11:30~bp pulse LIVE~Perimeter Road, NEC~Birmingham~B40 1NT~52.45305~-1.72006~tour/the-lord-of-the-rings-in-concert-33784296-300x300.jpg~43.75~0

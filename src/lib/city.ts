@@ -10,6 +10,8 @@ import { useEffect, useMemo, useState } from 'react';
  */
 export const ALL = 'every city';
 const GUESS_FROM_CONNECTION = false;
+/** The clickable preview (Bristol and Cardiff only, company meeting 3 Dec 2026) opens on Bristol. */
+const DEMO_DEFAULT = import.meta.env.VITE_DEMO === '1' ? 'Bristol' : null;
 const KEY = 'ds_city_v2'; // new key so devices that saved a city before 24 Nov open on every city
 const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 const write = (c: string) => { try { localStorage.setItem(KEY, c); } catch { /* private mode */ } };
@@ -83,7 +85,7 @@ export function useCity(listings: Place[] | undefined) {
   }, [chosen, cities]);
 
   const valid = (c: string | null) => (c && cities.some((x) => x.name === c) ? c : null);
-  const city = valid(chosen) ?? valid(guess) ?? cities[0]?.name ?? null;
+  const city = valid(chosen) ?? valid(guess) ?? valid(DEMO_DEFAULT) ?? cities[0]?.name ?? null;
   const choose = (c: string) => { write(c); setChosen(c); };
   return { cities, city, choose, detected: detected && !chosen };
 }

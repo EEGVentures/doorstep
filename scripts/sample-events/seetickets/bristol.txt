@@ -1,0 +1,31 @@
+Music~Opus Kink~2026-11-25 18:30:00Z~Thekla~The Grove East Mud Dock Bristol~Bristol~BS1 4RB~51.449323~-2.595535~tour/opus-kink-474993071-300x300.jpg~19.48~0
+Music~Graham Coxon~2026-11-25 19:00:00Z~Electric Bristol~15 Nelson Street~Bristol~BS1 2JY~51.456659~-2.592148~tour/graham-coxon-844834413-300x300.jpg~40.9~0
+Music~KEG~2026-11-25 19:30:00Z~The Louisiana~Bathurst Parade Wapping Road Bristol~Bristol~BS1 6UA~51.446765~-2.596409~tour/0551214a-a858-4045-8ff6-97f95801117a.jpg~14~0
+Music~Ash~2026-11-26 19:00:00Z~Electric Bristol~15 Nelson Street~Bristol~BS1 2JY~51.456659~-2.592148~show/c4b2eddb-1ea0-4eff-af72-2c13ab167da1.jpg~41.17~0
+Music~Gareth~2026-11-26 19:00:00Z~Thekla~The Grove East Mud Dock Bristol~Bristol~BS1 4RB~51.449323~-2.595535~tour/gareth-2147381312-300x300.jpg~23.1~0
+Music~The Pretty Reckless - Dear God Tour~2026-11-26 19:00:00Z~The Prospect Building~39-46 FEEDER RD~Bristol~BS2 0SE~51.448962~-2.57406~tour/the-pretty-reckless--224002870-300x300.jpeg~1~0
+Music~The Guest List~2026-11-26 19:30:00Z~The Fleece~12 Thomas Street Bristol~Bristol~BS1 6JJ~51.452007~-2.58931~tour/the-guest-list-244528172-300x300.jpg~16.5~0
+Club nights~Nia Archives - Emotional World Tour~2026-11-25 19:00:00Z~The Prospect Building~39-46 FEEDER RD~Bristol~BS2 0SE~51.448962~-2.57406~tour/nia-archives--438512589-300x300.jpg~1~0
+Club nights~Teletech Bristol~2026-11-27 22:00:00Z~The Prospect Building~39-46 FEEDER RD~Bristol~BS2 0SE~51.448962~-2.57406~tour/4d8702ad-311f-43c6-8e5e-05313ffd0d4d.jpg~30.68~0
+Club nights~ATW Pres. Interplanetary Criminal + Guests~2026-11-28 14:00:00Z~The Prospect Building~39-46 FEEDER RD~Bristol~BS2 0SE~51.448962~-2.57406~show/d27d7f69-c294-478f-9b9f-c3650f4de99a.jpg~12.2~0
+Comedy~Paddy Young: Will Sir Be Laughing Alone?~2026-11-28 19:00:00Z~1532 Performing Arts Centre~1532 Performing Arts Centre Elton Road~Bristol~BS8 1SJ~51.458854~-2.606037~tour/ea4afd78-ab3f-47fc-833c-1f2af7e34659.jpg~22~0
+Comedy~The Adam And Joe Show: 30th Anniversary Live~2026-12-05 18:30:00Z~Bristol Beacon~BRISTOL BEACON TRENCHARD STREET BRISTOL~Bristol~BS15AR~51.454785~-2.598255~tour/the-adam-and-joe-show-377390778-300x300.jpg~42.37~1
+Comedy~Larry Dean: Hellbent~2026-12-09 19:00:00Z~Bristol Old Vic~King Street~Bristol~BS14ED~51.452206~-2.594263~tour/d6c44e2e-9b33-4460-8f35-acc67bec5d56.jpg~28.6~0
+Comedy~Kuntford and Sons~2026-12-17 19:30:00Z~The Fleece~12 Thomas Street Bristol~Bristol~BS1 6JJ~51.452007~-2.58931~tour/2228ae91-93cf-495d-809c-74779a516eb8.jpg~16.5~0
+Comedy~Greg Davies: Full Fat Legend~2027-01-23 19:00:00Z~Beacon Hall, Bristol Beacon~BRISTOL BEACON TRENCHARD STREET BRISTOL~Bristol~BS15AR~51.454785~-2.598255~tour/909f0f5c-0e69-403c-ac92-66a89074da90.jpg~50.4~0
+Theatre~COUNTESS LUANN~2027-02-15 19:00:00Z~O2 Academy Bristol~Frogmore Street Bristol~Bristol~BS1 5NA~51.454133~-2.600837~tour/countess-luann--1496898707-300x300.jpg~53.95~0
+Jazz & Blues~These Wicked Rivers~2026-12-04 18:30:00Z~Thekla~The Grove East Mud Dock Bristol~Bristol~BS1 4RB~51.449323~-2.595535~these-wicked-rivers-611770780-300x300.jpg~23.4~0
+Jazz & Blues~STONE FOUNDATION~2026-12-10 19:00:00Z~The Fleece~12 Thomas Street Bristol~Bristol~BS1 6JJ~51.452007~-2.58931~tour/569754f3-ebae-4568-86ec-78bf452d6fdb.jpg~1~0
+Classical~Vivaldi Four Seasons at Christmas by Candlelight~2026-11-26 19:15:00Z~Bristol Cathedral~BRISTOL CATHEDRAL COLLEGE GREEN BRISTOL~Bristol~BS1 5TJ~51.451544~-2.600702~tour/bbbab6f6-b1dd-4066-bce8-e726bd51e60f.jpg~22~0
+Classical~VIENNESE CHRISTMAS SPECTACULAR BY CANDLELIGHT~2026-12-22 18:45:00Z~Bristol Cathedral~BRISTOL CATHEDRAL COLLEGE GREEN BRISTOL~Bristol~BS1 5TJ~51.451544~-2.600702~tour/f3c37f01-2693-4b02-9f0c-c96aae93ded6.jpg~27.5~0
+Music~Charlie Noordewier~2026-11-27 19:00:00Z~Rough Trade Records~3 New Bridewell Nelson Street~Bristol~BS1 2QD~51.457212~-2.593004~tour/charlie-noordewier--2083347896-300x300.jpg~16.68~0
+Music~LEENALCHI~2026-11-27 19:00:00Z~The Jam Jar~Little Ann Street Bristol~Bristol~BS2 9EB~51.45952~-2.57913~tour/2d565809-b39c-4cd9-9ba4-8742b998a594.jpg~20.7~0
+Music~1000Mods~2026-11-28 18:00:00Z~Thekla~The Grove East Mud Dock Bristol~Bristol~BS1 4RB~51.449323~-2.595535~--2132209376-300x300.jpg~29~0
+Music~REVEREND & THE MAKERS~2026-11-28 18:00:00Z~Electric Bristol~15 Nelson Street~Bristol~BS1 2JY~51.456659~-2.592148~tour/6150278f-bd95-4b14-9398-1d69ac80ca43.jpg~29.15~0
+Music~The Haunted Youth: Boys Cry Too Tour~2026-11-28 19:30:00Z~Rough Trade Records~3 New Bridewell Nelson Street~Bristol~BS1 2QD~51.457212~-2.593004~tour/accac4ca-4961-43ba-8cfd-82c51ed8c9e8.jpg~17.9~0
+Music~Gotts Street Park - Somewhere Here Tour~2026-11-28 19:30:00Z~Bristol Beacon - Lantern Hall~BRISTOL BEACON TRENCHARD STREET BRISTOL~Bristol~BS1 5AR~51.454785~-2.598255~tour/47eaaed6-7668-49e7-b9b0-8538b3f3fc1b.jpg~24.2~0
+Music~YOUTH ANTHEMS #7 FEAT DOGGY HEAVEN~2026-11-29 13:30:00Z~EXCHANGE~72 - 73 Old Market,  Bristol~Bristol~BS2 0EJ~51.455647~-2.582449~tour/b00c474c-d056-4737-822a-26b5de5dea74.jpg~11~0
+Music~Raised By Owls~2026-11-29 18:30:00Z~The Fleece~12 Thomas Street Bristol~Bristol~BS1 6JJ~51.452007~-2.58931~tour/e9155d2e-3716-4599-899a-fb8aee8fc6e8.jpg~19.25~0
+Comedy~ROSIE HOLT: THE ILLEGAL ALIENS HAVE LANDED!~2027-01-31 19:30:00Z~Tobacco Factory Theatres~TOBACCO FACTORY RALEIGH ROAD~Bristol~BS3 1TF~51.44236~-2.613487~tour/a7ee96cd-2dfa-428d-9064-7143c06bcfd6.jpg~23~0
+Comedy~Ray O'Leary: I Can See O'Leary Now The Ray Has Gone~2027-02-05 19:15:00Z~Hen & Chicken~210 NORTH STREET BEDMINSTER BRISTOL~Bristol~BS3 1JF~51.440518~-2.60978~tour/207e2d64-331c-442f-a1f5-88036d3d566f.jpg~19.8~0
+Comedy~TAMSYN KELLY: RAT'S ASS~2027-02-20 19:00:00Z~The Alma Tavern & Theatre~18-20 ALMA VALE RD CLIFTON BRISTOL~Bristol~BS8 2HY~51.462549~-2.61478~tour/8299afa4-9d34-46c0-9f89-4ca7fe4acb01.jpg~16.5~0

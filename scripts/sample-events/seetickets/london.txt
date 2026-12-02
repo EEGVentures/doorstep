@@ -1,0 +1,39 @@
+Music~Bach Concertos by Candlelight~2026-11-26 17:40:00Z~St Mary Le Strand Church~The Strand~London~WC2R 1ES~51.512188~-0.116863~tour/c2ac66b8-3ae2-4f63-bd75-ee311edddfbc.jpg~37.8~0
+Music~FHP Presents - Amersham Arms~2026-11-26 18:00:00Z~Amersham Arms~388 NEW CROSS ROAD LONDON~London~SE14 6TY~51.475428~-0.030464~show/47de2186-f8de-4a4a-b141-d6d4bbe8bdd3.jpg~11~0
+Music~Squeeze Plus Very Special Guest Billy Bragg~2026-11-26 18:30:00Z~The O2 Arena~Millennium Way Greenwich London~London~SE10 0DX~51.501571~0.005532~tour/squeeze--1793165610-300x300.png~45.95~0
+Music~Aupinard~2026-11-26 19:00:00Z~The Lower Third - Outernet~26 DENMARK STREET LONDON~London~WC2H 8NJ~51.515576~-0.129119~tour/1ad9a9ca-7023-4eb0-83f4-45a6765e9b46.jpg~17.6~0
+Music~Held~2026-11-26 19:00:00Z~Barfly Camden~49 CHALK FARM ROAD LONDON~London~NW1 8AN~51.543335~-0.150016~tour/f6beeb94-6dd2-4d8e-af0d-a8450862039a.jpg~19.5~0
+Music~John Smith - Covers Night~2026-11-26 19:00:00Z~St Pancras Old Church~Pancras Road~London~NW1 1UL~51.53519~-0.131429~tour/bfc50f24-54eb-43ce-84be-81f845094004.jpg~33.75~0
+Music~Jose Gonzalez~2026-11-26 19:00:00Z~Eventim Apollo~45 Queen Caroline Street Hammersmith~London~W6 9QH~51.490569~-0.225214~tour/jose-gonzalez-2126264147-300x300.jpg~46.2~0
+Club nights~Blonde Revisited (10th Anniversary)~2026-11-26 19:00:00Z~Jazz Cafe~5 Parkway Camden~London~NW1 7PG~51.53858~-0.143331~tour/8b2dd91c-6d2d-4172-a850-d42a1d07596e.jpg~23.5~0
+Club nights~Marvin Gaye by Nate Simpson~2026-11-26 18:00:00Z~Boisdale Of Canary Wharf~Cabot Place West Canary Wharf~London~E14 4QT~51.50518~-0.02166~show/954d5b1b-bb6e-479e-bc9a-fb8e14a9c858.jpg~52.43~1
+Club nights~Chris Watson~2026-11-27 18:00:00Z~Ministry of Sound~103 Gaunt Street~London~SE1 6DP~51.49765~-0.099209~tour/2cd12db4-79af-4b21-8d64-0edd50f2f640.jpg~16.5~0
+Comedy~100 Impressions In One Hour - Covent Garden~2026-11-26 19:00:00Z~Seven Dials Club~42 EARLHAM STREET~London~WC2H 9LA~51.513742~-0.125749~tour/4070d8be-df23-4ed2-87ba-f79be2e3cf40.jpg~16.5~0
+Comedy~Comedy at Cadogan Hall with Joe Lycett~2026-11-27 19:30:00Z~Cadogan Hall~5 Sloane Terrace~London~SW1X 9DQ~51.493663~-0.157574~connected2tour/277d7612-cc62-407f-8e10-ab8abe16273c.jpg~30~0
+Comedy~Friday Comedy Show - Comedy Freaks~2026-11-27 19:00:00Z~Comedy Freaks - Camden~4A Tileyard Rd~London~N7 9AH~51.54264~-0.123783~show/05d44e96-626e-49c9-9e22-5ed0695638de.jpg~16.5~0
+Comedy~Saturday Comedy Show - Comedy Freaks~2026-11-28 19:00:00Z~Comedy Freaks - Kings Cross~East Side, Kings Cross~London~N1C 4AX~51.530905~-0.124352~tour/60b8f2aa-b28c-45f6-93c5-3dd64c96352c.jpg~19.25~0
+Comedy~Peter Antoniou~2026-12-01 19:00:00Z~O2 Shepherds Bush Empire~Shepherds Bush Green~London~W12 8TT~51.503515~-0.224423~tour/peter-antoniou--1639638103-300x300.jpg~35.9~0
+Theatre~Songs From The Musicals By Candlelight~2026-12-14 19:15:00Z~St Giles in the Fields~60 St Giles High Street~London~WC2H 8LG~51.515361~-0.128565~show/80bfa1ec-be0c-42ea-b039-38d353e0d14c.jpg~22~0
+Theatre~West End Musical Christmas (2026)~2026-12-14 19:30:00Z~Lyric Theatre~Shaftesbury Avenue~London~W1D 7ES~51.511238~-0.133922~nlivenseries/-1932434477-300x300.jpg~24~0
+Theatre~Showstopper! The Improvised Musical~2026-12-21 19:30:00Z~Cambridge Theatre~Earlham Street~London~WC2H 9HU~51.51351~-0.126407~lineupevent/2f6a47cd-83f1-4b63-a07d-4e13ef033a6b.jpg~28.66~0
+Theatre~Black Is The Color Of My Voice~2027-01-11 19:30:00Z~Garrick Theatre~Charing Cross Road~London~WC2H 0HH~51.509944~-0.127807~nlivenseries/-1470299790-300x300.jpg~35.4~0
+Ballet & Opera~Tosca~2026-11-27 19:30:00Z~London Coliseum~St Martin's Lane~London~WC2N 4ES~51.509911~-0.126296~connected2tour/a2fe2b71-e3a2-491f-929b-4570af0e82e6.jpg~25.5~0
+Ballet & Opera~Adriana Mater~2026-11-28 19:00:00Z~London Coliseum~St Martin's Lane~London~WC2N 4ES~51.509911~-0.126296~connected2tour/23eae35e-2037-4403-8888-7d9e88bd02d2.jpg~13.5~0
+Jazz & Blues~These Wicked Rivers~2026-11-27 19:00:00Z~The Garage~20-22 Highbury Corner~London~N5 1RD~51.546698~-0.103843~these-wicked-rivers-611770780-300x300.jpg~26.2~0
+Jazz & Blues~Jools Holland & His Rhythm & Blues Orchestra~2026-11-27 18:45:00Z~Royal Albert Hall~Kensington Gore~London~SW7 2AP~51.501267~-0.17754~tour/jools-holland-his-rhythm-blues-orchestra--1951681105-300x300.jpg~36.3~0
+Classical~Beethoven Cello Sonatas by Candlelight~2026-11-26 19:40:00Z~St Mary Le Strand Church~The Strand~London~WC2R 1ES~51.512188~-0.116863~show/4928a21c-852f-474d-b848-1bc8bd746cd4.jpg~37.8~0
+Classical~Rhapsody in Blue at Christmas by Candlelight~2026-11-27 19:40:00Z~St Mary Le Strand Church~The Strand~London~WC2R 1ES~51.512188~-0.116863~show/4ce5f058-3f12-4dca-a930-c25a5abe4585.jpg~37.8~0
+Family~The Nutcracker - A Festive Family Treat~2026-12-20 10:30:00Z~Royal Academy of Dance~188 York Road~London~SW11 3JZ~51.46614~-0.180293~tour/e217995d-957f-4e0f-af61-22c8bd1a0690.jpg~18.15~0
+Family~Scrooge Cirque Extravaganza - London~2026-12-23 18:00:00Z~ExCeL London~Royal Victoria Dock, 1 Western Gateway~London~E16 1XL~51.50816~0.02712~connected2tour/1cae0d80-4d73-4fe7-9d0a-11d66dee7cb0.jpg~74.99~0
+Talks~James Yorkston~2026-12-09 19:00:00Z~Hoxton Hall~130 Hoxton Street~London~N1 6SH~51.531749~-0.07981~tour/james-yorkston-72527846-300x300.jpg~25.7~0
+Talks~Attila The Stockbroker Live~2026-12-20 19:30:00Z~The Golden Hinde~St Mary Overie Dock~London~SE1 9DE~51.506258~-0.090507~tour/19988ce9-ca66-4285-8436-2c64e16baedf.jpg~14.3~0
+Music~King No One~2026-11-26 19:00~Oslo~1A Amhurst Road Hackney~London~E8 1LL~51.54794~-0.05745~tour/903a87f1-a266-4412-8aa1-3e3a989850c1.jpg~18.48~0
+Music~No Cigar~2026-11-26 19:00~Electric Ballroom~184 Camden High Street~London~NW1 8QP~51.53969~-0.14298~tour/8899cec8-4dfd-4134-81e1-b0f9b94cdab7.jpg~23.2~0
+Music~PWEI.40 (Pop Will Eat Itself)~2026-11-26 19:00~93 Feet East~150 Brick Lane~London~E1 6RU~51.52172~-0.07151~tour/b0f6ec24-1374-4ab6-82ae-49abfc02a2b8.jpg~33.75~0
+Music~SOFIIA~2026-11-26 19:00~The Social~5 Little Portland Street~London~W1W 7JD~51.51739~-0.14083~tour/0f67b7ed-ec08-4541-8a17-6c7e857bb356.jpg~14.35~0
+Music~This Is Lorelei~2026-11-26 19:00~Electric Brixton~Town Hall Parade~London~SW2 1RJ~51.45984~-0.11703~tour/this-is-lorelei-528881893-300x300.jpg~27.95~1
+Comedy~Wednesday Comedy Show - Comedy Freaks~2026-12-02 19:00~Comedy Freaks~26 Caledonian Road, Kings Cross~London~N1 9DT~51.53177~-0.12064~tour/ea8f3c33-6c1f-474b-a669-33b96af77268.jpg~11~0
+Comedy~Bring The Laughter: Tommy and Friends~2026-12-03 17:15~The Top Secret Comedy Club~170 Drury Lane, Holborn~London~WC2B 5PD~51.51543~-0.12280~tour/a4e6226f-f8c6-4ba8-bf4e-263ad0e63f3f.jpg~9.35~0
+Theatre~The Clown~2026-11-26 18:15~The Courtyard Theatre~40 Pitfield Street~London~N1 6EU~51.52789~-0.08339~tour/0be567d3-fc68-4648-a1ab-62c081008607.jpg~21.45~0
+Theatre~Princess Diaries in Concert~2026-11-27 19:00~Eventim Apollo~45 Queen Caroline Street, Hammersmith~London~W6 9QH~51.49057~-0.22521~tour/43263ebd-c1ff-44c1-98d7-cfe4b3cae542.jpg~~1
+Theatre~To Die For [A Comedy]~2026-11-29 19:00~London Coliseum~St Martin's Lane~London~WC2N 4ES~51.50991~-0.12630~connected2tour/0ddb0b34-8461-4ad8-826a-3b55f714b13d.jpg~25.5~0
