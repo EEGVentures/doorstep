@@ -13,7 +13,7 @@
     $('pay').classList.add('busy'); $('paylbl').textContent = 'Paying';
     setTimeout(() => {
       $('form').style.display = 'none'; $('done').style.display = 'flex';
-      try { const b = JSON.parse(localStorage.getItem('ds_demo_bought')); b.at = Date.now(); localStorage.setItem('ds_demo_bought', JSON.stringify(b)); } catch (e) {}
-      setTimeout(() => { location.href = '../index.html#/wallet?paid=1&order=' + encodeURIComponent(q.get('ref')); }, 1300);
-    }, 1100);
+      try { const b = JSON.parse(localStorage.getItem('ds_demo_bought')); b.at = Date.now(); localStorage.setItem('ds_demo_bought', JSON.stringify(b)); localStorage.setItem('ds_pass_help', 'closed'); } catch (e) {}
+      setTimeout(() => { location.href = '../index.html#/wallet?paid=1&order=' + encodeURIComponent(q.get('ref')); }, 600);
+    }, 900);
   };
