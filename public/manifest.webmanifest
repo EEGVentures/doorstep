@@ -1,0 +1,17 @@
+{
+  "name": "Doorstep",
+  "short_name": "Doorstep",
+  "description": "Good nights out, on your Doorstep.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FCFAF8",
+  "theme_color": "#FCFAF8",
+  "icons": [
+    { "src": "/brand/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
