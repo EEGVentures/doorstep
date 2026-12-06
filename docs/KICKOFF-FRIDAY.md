@@ -4,7 +4,7 @@ Goal for the day: the app running on a Vercel **preview** against a Supabase **s
 
 ## Before 9:00 (Nathan, about 30 minutes)
 
-Use company accounts. Sign up with accounts@doorstep.live once Google Workspace exists, or your own address for now and transfer later.
+Use company accounts. Sign up with accounts@doorsteptickets.com once Google Workspace exists, or your own address for now and transfer later.
 
 | # | Do this | Then give Claude |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Use company accounts. Sign up with accounts@doorstep.live once Google Workspace 
 | 2 | Create a **Supabase** project called `doorstep-staging`, region **London (eu-west-2)**. Save the database password somewhere safe. | Project URL, anon key, service-role key (Settings → API) |
 | 3 | Create a **Vercel** team for Doorstep. Pro is needed for the 5-minute cron (close-offs, reminders); Hobby works for day one. Don't import the repo yet. | Nothing yet |
 | 4 | **Stripe:** stay in **Test mode** (toggle top right). Developers → API keys → reveal the test secret key (`sk_test_…`). | The test secret key |
-| 5 | Create a **Resend** account. Add the domain `send.doorstep.live`; it shows 3–4 DNS records. Add them in Wix DNS (doorstep.live stays on Wix until cutover). | API key (`re_…`) |
+| 5 | Create a **Resend** account. Add the root domain `doorsteptickets.com`; it shows 3–4 DNS records. Add them in GoDaddy DNS. | API key (`re_…`) |
 
 Keys go into Vercel's environment variables, not chat, if you prefer. Claude can walk you through it on the day.
 

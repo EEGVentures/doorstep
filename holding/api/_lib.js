@@ -5,7 +5,7 @@ export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const MIN_FILL_MS = 2500;
 const ALLOWED_HOSTS = new Set([
   'doorsteptickets.com', 'www.doorsteptickets.com', 'preview.doorsteptickets.com',
-  'doorsteptickets.co.uk', 'www.doorsteptickets.co.uk', 'doorstep.live', 'www.doorstep.live',
+  'doorsteptickets.co.uk', 'www.doorsteptickets.co.uk',
 ]);
 
 // Only the real domain stores sign-ups and sends email. Every other host (preview.doorsteptickets.com,
