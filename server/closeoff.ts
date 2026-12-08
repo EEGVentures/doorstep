@@ -2,9 +2,12 @@
 // Pure functions first (schedule, diff, CSV) so they can be unit-tested, then the runner.
 import { createHash } from 'node:crypto';
 
+// Door lists share the ticket holder's name and the ticket ID (the barcode) and nothing more about the
+// customer (Ken's quick wins, 8 Dec 2026): no email, phone, address, order reference, price or purchase time.
+// The other columns describe the event and the report, not the person.
 export const CLOSEOFF_HEADER = [
   'barcode', 'status', 'event_id', 'event_name', 'venue_name', 'doors_local', 'ticket_type',
-  'ticket_price', 'order_ref', 'holder_first_name', 'holder_last_name', 'issued_at', 'report_version',
+  'holder_first_name', 'holder_last_name', 'report_version',
 ] as const;
 
 export type Kind = 'preview' | 'final' | 'revision';
@@ -51,11 +54,8 @@ export type TicketRow = {
   barcode: string;
   status: 'valid' | 'revoked';
   ticket_type: string;
-  unit_price_pence: number;
-  order_ref: string;
   holder_first_name: string | null;
   holder_last_name: string | null;
-  issued_at: string;
 };
 
 /**
@@ -94,8 +94,7 @@ export function buildCsv(
   for (const t of rows) {
     lines.push([
       t.barcode, t.status, ev.id, ev.title, ev.venue_name, localIso(ev.doors_at, ev.timezone), t.ticket_type,
-      (t.unit_price_pence / 100).toFixed(2), t.order_ref, t.holder_first_name, t.holder_last_name,
-      new Date(t.issued_at).toISOString(), version,
+      t.holder_first_name, t.holder_last_name, version,
     ].map(q).join(','));
   }
   const csv = lines.join('\r\n') + '\r\n';

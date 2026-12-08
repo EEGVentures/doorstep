@@ -212,6 +212,23 @@ export default handler(['GET', 'POST'], async (req, res) => {
       await audit(staff.id, 'ticket.door_check', 'ticket', t.id, { status: t.status });
       return { found: true, ticket: t };
     }
+    case 'suspend-account':
+    case 'reinstate-account': {
+      // Terms (draft, 8 Dec 2026): we can suspend accounts that resell tickets. A suspended account cannot
+      // book (create_reservation refuses it). Existing tickets are left alone: refund or cancel them separately.
+      adminOnly();
+      const b = bodyOf(req, z.object({ email: z.string().trim().toLowerCase().email(), reason: z.string().trim().min(3).max(300) }).parse);
+      const { data: who } = await db().from('profiles').select('id, role').eq('email', b.email).maybeSingle();
+      if (!who) throw new HttpError(404, 'NOT_FOUND', 'No account with that email.');
+      if (who.role !== 'customer') throw new HttpError(409, 'NOT_A_CUSTOMER', 'Only customer accounts can be suspended here.');
+      const suspend = action === 'suspend-account';
+      const { error } = await db().from('profiles')
+        .update(suspend ? { suspended_at: new Date().toISOString(), suspended_reason: b.reason } : { suspended_at: null, suspended_reason: null })
+        .eq('id', who.id);
+      if (error) throw fromDbError(error);
+      await audit(staff.id, suspend ? 'account.suspend' : 'account.reinstate', 'profile', who.id, { reason: b.reason });
+      return { userId: who.id, suspended: suspend };
+    }
     case 'ack-closeoff': {
       const b = bodyOf(req, z.object({ reportId: z.string().uuid(), note: z.string().min(3).max(500) }).parse);
       const { data, error } = await db().from('closeoff_reports')

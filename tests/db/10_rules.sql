@@ -4,9 +4,9 @@ set client_min_messages = warning;
 
 -- Fixtures ------------------------------------------------------------------
 insert into auth.users (id, email, raw_user_meta_data) values
-  ('00000000-0000-0000-0000-00000000000a', 'member@test.local', '{"first_name":"Mia","last_name":"Member"}'),
-  ('00000000-0000-0000-0000-00000000000b', 'partnerfan@test.local', '{"first_name":"Pat","last_name":"Partner"}'),
-  ('00000000-0000-0000-0000-00000000000c', 'nobody@test.local', '{}'),
+  ('00000000-0000-0000-0000-00000000000a', 'member@test.local', '{"first_name":"Mia","last_name":"Member","over_18":true}'),
+  ('00000000-0000-0000-0000-00000000000b', 'partnerfan@test.local', '{"first_name":"Pat","last_name":"Partner","over_18":true}'),
+  ('00000000-0000-0000-0000-00000000000c', 'nobody@test.local', '{"first_name":"Nora","last_name":"Body","over_18":true}'),
   ('00000000-0000-0000-0000-0000000000ad', 'admin@test.local', '{}');
 update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000000ad';
 

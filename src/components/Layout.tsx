@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { supabaseConfigured } from '@/lib/supabase';
+import { reopenConsent } from '@/lib/consent';
+import { CookieBanner } from './CookieBanner';
 
 export default function Layout() {
   const { session } = useAuth();
@@ -44,11 +46,13 @@ export default function Layout() {
             <Link className="link" to="/legal/terms">Terms</Link>
             <Link className="link" to="/legal/privacy">Privacy</Link>
             <Link className="link" to="/legal/refunds">Refunds</Link>
+            <button type="button" className="link" onClick={reopenConsent}>Cookie settings</button>
             <Link className="link" to="/press">Press</Link>
             <a className="link" href="mailto:support@doorsteptickets.com">Help</a>
           </div>
         </div>
       </footer>
+      <CookieBanner />
     </div>
   );
 }

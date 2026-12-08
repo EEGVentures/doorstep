@@ -137,14 +137,14 @@ function inWindow(iso: string, when: When, now = new Date()) {
   return t >= fri && t < mon;
 }
 
-/** Guests only: browsing is free, an account is needed to book (no subscription). */
+/** Guests only: anyone can browse, an account is needed to book (no subscription). Never say "free" (DMCCA, 8 Dec 2026). */
 function AccountTile({ style, pricesHidden }: { style?: CSSProperties; pricesHidden: boolean }) {
   return (
     <div className="tile surface-ink reveal flex flex-col justify-between p-5 text-white" style={style}>
       <img src="/brand/doorstep-emblem-v4-white.png" alt="" className="h-8 w-8" />
       <div className="space-y-2">
         <p className="font-display text-lg font-semibold leading-snug text-white" style={{ textWrap: 'balance' } as CSSProperties}>
-          {pricesHidden ? 'Free account, prices and booking in a minute' : 'Free account, then book any night in a minute'}</p>
+          {pricesHidden ? 'Make an account to see prices and book. It takes a minute.' : 'Make an account, then book any night in a minute.'}</p>
         <Link to="/signin?next=%2F" className="press inline-block text-sm font-semibold text-white underline decoration-amber decoration-2 underline-offset-4">Make an account →</Link>
       </div>
     </div>
@@ -210,7 +210,7 @@ export default function Discover() {
     <div className="ambient space-y-8">
       <section className="space-y-5">
         <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.01em] sm:text-6xl">Good nights out, <span className="brand-underline">on your Doorstep.</span></h1>
-        <p className="max-w-xl text-lg text-muted">Gigs, comedy, theatre and more at venues near you. Free to browse, book with a free account.</p>
+        <p className="max-w-xl text-lg text-muted">Gigs, comedy, theatre and more at venues near you. Look around without an account, and make one when you’re ready to book. Every price includes all fees.</p>
       </section>
 
       {q.isPending && (

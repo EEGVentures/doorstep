@@ -1,6 +1,6 @@
 -- Runs after supabase/sample-events.sql and supabase/door-test-tickets.sql (twice), from scripts/test-db.sh.
 insert into auth.users (id, email, raw_user_meta_data) values
-  ('00000000-0000-0000-0000-0000000d00e1', 'ken@doortest.test', '{"first_name":"Ken"}');
+  ('00000000-0000-0000-0000-0000000d00e1', 'ken@doortest.test', '{"first_name":"Ken","last_name":"Tester","over_18":true}');
 do $$
 declare
   tt public.ticket_types;

@@ -83,13 +83,12 @@ export async function runCloseoffs(now = new Date()) {
 async function loadTicketRows(eventId: string): Promise<TicketRow[]> {
   const { data: tix, error } = await db()
     .from('tickets')
-    .select('id, status, issued_at, holder_first_name, holder_last_name, barcode:ticket_barcodes(barcode), order:orders(ref, unit_price_pence, ticket_type_name)')
+    .select('id, status, holder_first_name, holder_last_name, barcode:ticket_barcodes(barcode), order:orders(ticket_type_name)')
     .eq('event_id', eventId);
   if (error) throw error;
   return (tix ?? []).map((t: any) => ({
-    ticket_id: t.id, barcode: t.barcode?.barcode, status: t.status, issued_at: t.issued_at,
-    holder_first_name: t.holder_first_name, holder_last_name: t.holder_last_name,
-    order_ref: t.order.ref, unit_price_pence: t.order.unit_price_pence, ticket_type: t.order.ticket_type_name,
+    ticket_id: t.id, barcode: t.barcode?.barcode, status: t.status,
+    holder_first_name: t.holder_first_name, holder_last_name: t.holder_last_name, ticket_type: t.order.ticket_type_name,
   }));
 }
 

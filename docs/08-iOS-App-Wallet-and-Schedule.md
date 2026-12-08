@@ -62,13 +62,13 @@ Doorstep produces close-offs in one standard format, the way Tixr, Ticket Tailor
 Standard CSV, UTF-8, comma-separated, header row, every value quoted as text so leading zeros survive:
 
 ```csv
-barcode,status,event_id,event_name,venue_name,doors_local,ticket_type,ticket_price,order_ref,holder_first_name,holder_last_name,issued_at,report_version
+barcode,status,event_id,event_name,venue_name,doors_local,ticket_type,holder_first_name,holder_last_name,report_version
 ```
 
 - `barcode`: the exact issued string. Alphanumeric, fixed length set once platform-wide (PROPOSED: 12 characters, uppercase A–Z and 2–9, no lookalike characters).
 - `status`: `valid` or `revoked`. A full report lists all valid tickets. A revision report lists only rows that changed since the previous version.
 - `doors_local`: ISO 8601 with offset, e.g. `2027-02-12T19:00:00+00:00`.
-- `ticket_price`: decimal pounds, e.g. `12.60`.
+- **Door lists share the holder's name and the ticket ID (`barcode`) only** (Ken's compliance quick wins, approved 8 Dec 2026). `ticket_price`, `order_ref` and `issued_at` were removed; no email, phone or address ever goes to a venue. Settlement figures go to venues separately, not in the door list.
 - Ticket barcodes and Wallet passes use QR by default, carrying the same `barcode` string.
 
 Each report email carries the CSV plus a summary: event, doors time, version, total valid tickets, counts by ticket type, and added and revoked counts since the last version. Venues import the same file whatever scanner they run; a venue that needs a different layout is handled by hand, not by a code adapter.

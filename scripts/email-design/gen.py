@@ -185,7 +185,7 @@ E['welcome'] = email(
         + p('Hello {{first_name}}. Gigs, comedy, theatre and more, at venues near you, and the brilliant nights you’d otherwise hear about the day after.', 17, MUTED, 0), '34px 32px 22px')
     + f'<tr><td style="padding:0">{image(asset("hero-welcome.jpg"), "The Doorstep app on a phone: fees included, no membership", "{{events_url}}")}</td></tr>'
     + row(bento(
-        [tile('1 · Free account', 'No membership, no subscription. You only pay for the tickets you book.'),
+        [tile('1 · Your account', 'No membership, no subscription. You only pay for the tickets you book.'),
          tile('2 · Fees included', 'The price you see is the price you pay. No surprises at checkout.')],
         [tile('3 · Door passes the moment you book', PASS_LINE + ' Show it at the door.', '100%')])
         + buttons(button('See what’s on near you', '{{events_url}}'), mt=8)

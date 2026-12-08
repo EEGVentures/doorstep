@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useRef, type CSSProperties, type PointerEvent } from 'react';
-import { eventDate, eventTime, pounds } from '@/lib/format';
+import { ALL_IN, eventDate, eventTime, pounds } from '@/lib/format';
 import type { Listing } from '@/pages/Discover';
 import { FlagBanner, FLAG_LABEL, type Flag } from '@/components/FlagBanner';
 
@@ -87,7 +87,12 @@ export function EventTile({ e, size = 'sm', style, className = '', away }: { e: 
         <span className={`mt-0.5 truncate ${big ? 'text-base' : 'text-xs sm:text-sm'} ${dark ? 'text-white/80' : 'text-ink/70'}`}>{e.venue_name}{away ? <> · <span className="tabular-nums">{away}</span></> : `, ${e.venue_city}`}</span>
         {soldOut
           ? <span className="mt-1.5 w-fit rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-ink">Sold out</span>
-          : <span className={`mt-1 font-semibold tabular-nums ${big ? 'text-base' : 'text-xs sm:text-sm'}`}>{e.from_price_pence == null ? 'Sign in for prices' : `From ${pounds(e.from_price_pence)}`}</span>}
+          : e.from_price_pence == null
+            ? <span className={`mt-1 font-semibold ${big ? 'text-base' : 'text-xs sm:text-sm'}`}>Sign in for prices</span>
+            : <span className={`mt-1 leading-tight ${big ? 'text-base' : 'text-xs sm:text-sm'}`}>
+                <span className="font-semibold tabular-nums">From {pounds(e.from_price_pence)}</span>{' '}
+                <span className={`whitespace-nowrap text-[11px] sm:text-xs ${dark ? 'text-white/80' : 'text-ink/70'}`}>{ALL_IN}</span>
+              </span>}
       </span>
     </Link>
   );

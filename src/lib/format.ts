@@ -15,3 +15,9 @@ export function untilText(iso: string) {
   if (h >= 1) return `in ${h} hour${h === 1 ? '' : 's'}`;
   return `in ${Math.max(1, Math.round(ms / 60_000))} minutes`;
 }
+
+/**
+ * Every price a customer sees is the full amount they pay, and says so (CMA guidance via Ken, 8 Dec 2026:
+ * DMCCA 2024 bans leaving fees out of the headline price, and calling anything "free" when a fee is payable).
+ */
+export const ALL_IN = 'total, fees included';

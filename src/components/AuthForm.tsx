@@ -14,6 +14,7 @@ export function AuthForm({ onDone, source = 'signup', cta }: { onDone: () => voi
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [optIn, setOptIn] = useState(false);
+  const [adult, setAdult] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -23,9 +24,13 @@ export function AuthForm({ onDone, source = 'signup', cta }: { onDone: () => voi
     setBusy(true); setError(null); setInfo(null);
     try {
       if (mode === 'signup') {
+        // Tickets are named and non-transferable, and accounts are for over 18s only (terms, 8 Dec 2026).
+        // We ask for a yes, never a date of birth.
+        if (!first.trim() || !last.trim()) { setError('Please add your first and last name. Your tickets are in your name.'); return; }
+        if (!adult) { setError('You need to be 18 or over to create an account.'); return; }
         const { data, error } = await supabase.auth.signUp({
           email, password,
-          options: { data: { first_name: first.trim(), last_name: last.trim() }, emailRedirectTo: window.location.href },
+          options: { data: { first_name: first.trim(), last_name: last.trim(), over_18: true }, emailRedirectTo: window.location.href },
         });
         if (error) throw error;
         if (!data.session) {
@@ -61,6 +66,12 @@ export function AuthForm({ onDone, source = 'signup', cta }: { onDone: () => voi
         {mode === 'signup' && <p className="mt-1 text-xs text-muted">Your tickets are sent here, so please check it’s right.</p>}
       </div>
       <div><label className="label" htmlFor="pw">Password</label><input id="pw" type="password" className="field" required minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+      {mode === 'signup' && (
+        <label className="flex items-start gap-3 text-sm text-ink">
+          <input type="checkbox" required className="mt-1 h-4 w-4 accent-ink" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
+          <span>I’m 18 or over and I agree to the <a className="link" href="/legal/terms" target="_blank" rel="noopener">terms</a>. Tickets are in my name and can’t be resold or passed on.</span>
+        </label>
+      )}
       {mode === 'signup' && (
         <label className="flex items-start gap-3 text-sm text-muted">
           <input type="checkbox" className="mt-1 h-4 w-4 accent-ink" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} />
