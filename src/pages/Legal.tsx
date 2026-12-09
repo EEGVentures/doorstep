@@ -20,7 +20,7 @@ function Terms() {
     <div className="space-y-6">
       <p className="rounded-2xl border border-line bg-white p-4 text-sm"><strong>Draft for legal review.</strong> These terms are not yet in force and will be checked by our solicitor before Doorstep opens.</p>
       <Section title="Who we are">
-        <p>Doorstep is a trading name of Ernest Entertainment Group Ltd. <Tbc>registered company number and address</Tbc> You can reach us at {SUPPORT}.</p>
+        <p>Doorstep is a trading name of Ernest Entertainment Group Ltd, a company registered in England and Wales (company no. 16383359), 1st Floor, 36 King Street, Bristol BS1 4DZ. You can reach us at {SUPPORT}.</p>
       </Section>
       <Section title="Your account">
         <ul className="list-disc space-y-1 pl-5">

@@ -2,9 +2,11 @@
 const SITE = (process.env.SITE_URL || 'https://doorsteptickets.com').replace(/\/$/, '');
 
 // Registered company details for the footer, from the same COMPANY_* env vars as the app's emails.
-// Left out until they are set (docs/DECISIONS.md, company footer).
+// Defaults are Ernest Entertainment Group Ltd's details (confirmed 9 Dec 2026); env vars can override.
 function companyLine() {
-  const parts = [process.env.COMPANY_LEGAL_NAME, process.env.COMPANY_ADDRESS, process.env.COMPANY_NUMBER && `Company no. ${process.env.COMPANY_NUMBER}`]
+  const name = (process.env.COMPANY_LEGAL_NAME || 'Ernest Entertainment Group Ltd').trim();
+  const parts = [`Doorstep is a trading name of ${name}`, process.env.COMPANY_ADDRESS || '1st Floor, 36 King Street, Bristol BS1 4DZ',
+    `Company no. ${process.env.COMPANY_NUMBER || '16383359'}`]
     .map((s) => (s || '').trim()).filter(Boolean);
   return parts.join(' · ').replace(/[<>&"]/g, '');
 }
