@@ -22,9 +22,8 @@ function fromListing(qc: ReturnType<typeof useQueryClient>, slug?: string) {
     ticket_types: [], placeholder: true };
 }
 
-// Guests may not read prices (column grants in the database), so ask for them only when signed in.
-const TT_BASE = 'id, name, capacity, sold, held, max_per_order, sort_order';
-const TT_PRICED = `${TT_BASE}, price_pence, fee_pence, face_value_pence`;
+// Everyone sees prices from the first screen (9 Dec 2026), always the total with fees included.
+const TT_PRICED = 'id, name, capacity, sold, held, max_per_order, sort_order, price_pence, fee_pence, face_value_pence';
 
 export function useEvent(slug: string | undefined) {
   const qc = useQueryClient();
@@ -38,7 +37,7 @@ export function useEvent(slug: string | undefined) {
       // The flag (New / Selling fast / Last few) is worked out in the database, on the listing view.
       const [{ data, error }, flag] = await Promise.all([
         supabase.from('events')
-          .select(`id, slug, title, description, category, image_url, starts_at, doors_at, status, venue:venues(name, city, address_line, postcode, timezone, lat, lng), ticket_types(${signedIn ? TT_PRICED : TT_BASE})`)
+          .select(`id, slug, title, description, category, image_url, starts_at, doors_at, status, venue:venues(name, city, address_line, postcode, timezone, lat, lng), ticket_types(${TT_PRICED})`)
           .eq('slug', slug!).maybeSingle(),
         supabase.from('event_listings').select('flag').eq('slug', slug!).maybeSingle(),
       ]);

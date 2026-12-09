@@ -11,16 +11,17 @@ do $$ begin
   assert has_function_privilege('service_role', 'public.create_reservation(uuid, uuid, int, text, interval)', 'execute'), 'server makes reservations';
 end $$;
 
--- Prices for signed-in customers only (Nathan, 24 Nov 2026): guests can't read price columns,
--- and listings carry no price for them.
+-- Prices for everyone (Ken and Nathan, 9 Dec 2026; was signed-in only from 24 Nov): guests read the
+-- price columns and listings carry the all-in from-price for them too.
 do $$ begin
-  assert not has_column_privilege('anon', 'public.ticket_types', 'price_pence', 'select'), 'guests cannot read prices';
+  assert has_column_privilege('anon', 'public.ticket_types', 'price_pence', 'select'), 'guests can read prices';
+  assert has_column_privilege('anon', 'public.ticket_types', 'fee_pence', 'select'), 'guests can read fees';
   assert has_column_privilege('anon', 'public.ticket_types', 'capacity', 'select'), 'guests can see availability';
   assert has_column_privilege('authenticated', 'public.ticket_types', 'price_pence', 'select'), 'customers see prices';
 end $$;
 set role anon;
 do $$ begin
-  assert (select count(*) from public.event_listings where from_price_pence is not null) = 0, 'no prices in guest listings';
+  assert (select count(*) from public.event_listings where from_price_pence is not null) > 0, 'guest listings carry prices';
 end $$;
 reset role;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);

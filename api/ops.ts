@@ -212,6 +212,26 @@ export default handler(['GET', 'POST'], async (req, res) => {
       await audit(staff.id, 'ticket.door_check', 'ticket', t.id, { status: t.status });
       return { found: true, ticket: t };
     }
+    case 'set-ticket-limits': {
+      // Per-event limits (Ken, 9 Dec 2026): 6 per account by default; raise it for family block bookings,
+      // e.g. ice shows. perAccount counts across all of an account's orders; perOrder applies to every
+      // ticket type on the event (and can't exceed perAccount).
+      adminOnly();
+      const b = bodyOf(req, z.object({
+        eventId: z.string().uuid(),
+        perAccount: z.number().int().min(1).max(50),
+        perOrder: z.number().int().min(1).max(20).optional(),
+      }).parse);
+      const perOrder = Math.min(b.perOrder ?? Math.min(b.perAccount, 20), b.perAccount);
+      const { data: before } = await db().from('events').select('id, title, max_tickets_per_account').eq('id', b.eventId).maybeSingle();
+      if (!before) throw new HttpError(404, 'NOT_FOUND', 'Event not found.');
+      const { error: e1 } = await db().from('events').update({ max_tickets_per_account: b.perAccount }).eq('id', b.eventId);
+      if (e1) throw fromDbError(e1);
+      const { error: e2 } = await db().from('ticket_types').update({ max_per_order: perOrder }).eq('event_id', b.eventId);
+      if (e2) throw fromDbError(e2);
+      await audit(staff.id, 'event.ticket_limits', 'event', b.eventId, { from: before.max_tickets_per_account, perAccount: b.perAccount, perOrder });
+      return { eventId: b.eventId, title: before.title, perAccount: b.perAccount, perOrder };
+    }
     case 'suspend-account':
     case 'reinstate-account': {
       // Terms (draft, 8 Dec 2026): we can suspend accounts that resell tickets. A suspended account cannot

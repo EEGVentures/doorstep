@@ -39,4 +39,4 @@ Stripe stays in TEST mode. Setup: `STRIPE_SECRET_KEY=sk_test_... SITE_URL=<stagi
 
 ## Prices for guests
 
-Open decision (24 Nov 2026, mock-up `price-visibility-options.png` in project files): show prices to everyone, or only after sign-in. The code ships **signed-in only**: guests have no column grant on `ticket_types` prices and `event_listings.from_price_pence` is null for them (`listing_from_price()`). To show prices to everyone, change `public.prices_public()` to return true and grant the price columns to `anon` (one migration).
+**Decided 9 Dec 2026 (Ken and Nathan): everyone sees prices from the first screen**, signed in or not. Migration `20261209160000_prices_for_everyone.sql` makes `prices_public()` return true and grants the price columns to `anon`. Every price shown is the total, fees included.
