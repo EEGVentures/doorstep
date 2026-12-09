@@ -77,6 +77,41 @@ function DoorTests({ events }: { events: Dash['upcomingEvents'] }) {
   );
 }
 
+/** Admins: tickets per account (across orders) and per order for one event. 6 is the default; raise it for family block bookings. */
+function TicketLimits({ events }: { events: Dash['upcomingEvents'] }) {
+  const [eventId, setEventId] = useState(events[0]?.id ?? '');
+  const [perAccount, setPerAccount] = useState(6);
+  const [perOrder, setPerOrder] = useState(6);
+  const [msg, setMsg] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  async function save() {
+    setMsg(null);
+    try {
+      const r = await api<{ title: string; perAccount: number; perOrder: number }>('ops?action=set-ticket-limits', { body: { eventId, perAccount, perOrder } });
+      setMsg({ tone: 'success', text: `${r.title}: up to ${r.perAccount} tickets per account, ${r.perOrder} per order.` });
+    } catch (e) {
+      setMsg({ tone: 'error', text: e instanceof ApiError ? e.message : 'That did not work. Try again.' });
+    }
+  }
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xl font-semibold">Ticket limits</h2>
+      <div className="card space-y-3 p-4">
+        <p className="text-sm text-muted">Default is 6 per account per event, counted across all of an account’s orders. Raise it for family block bookings, such as ice shows. Admins only.</p>
+        <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+          <div><label className="label" htmlFor="tl-event">Event</label>
+            <select id="tl-event" className="field" value={eventId} onChange={(e) => setEventId(e.target.value)}>
+              {events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title} · {ev.venue.name} · {eventDate(ev.doors_at)}</option>)}
+            </select></div>
+          <div><label className="label" htmlFor="tl-acc">Per account</label><input id="tl-acc" type="number" min={1} max={50} className="field w-28" value={perAccount} onChange={(e) => setPerAccount(Number(e.target.value))} /></div>
+          <div><label className="label" htmlFor="tl-ord">Per order</label><input id="tl-ord" type="number" min={1} max={20} className="field w-28" value={perOrder} onChange={(e) => setPerOrder(Number(e.target.value))} /></div>
+        </div>
+        <button className="btn-secondary" disabled={!eventId || perAccount < 1 || perOrder < 1} onClick={save}>Save limits</button>
+        {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
+      </div>
+    </section>
+  );
+}
+
 /** Admins: suspend an account that resells tickets (terms, draft 8 Dec 2026), or reinstate it. Audited. */
 function AccountSuspension() {
   const [email, setEmail] = useState('');
@@ -164,6 +199,7 @@ export default function Ops() {
           </div>
         </section>
         <DoorTests events={q.data.upcomingEvents ?? []} />
+        {profile.data?.role === 'admin' && <TicketLimits events={q.data.upcomingEvents ?? []} />}
         {profile.data?.role === 'admin' && <AccountSuspension />}
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">Close-offs waiting for venue confirmation</h2>

@@ -5,7 +5,7 @@ The code runs with the defaults shown, so none of these blocks Friday.
 | # | Decision | Default in the code | Where to change it |
 | --- | --- | --- | --- |
 | 1 | ~~Monthly membership price~~ | **Withdrawn 24 Nov 2026: no membership or subscription.** | |
-| 2 | Prices shown to guests (signed out)? | Signed-in only | `prices_public()` + column grant, see `docs/BUYING-AND-PARTNERS.md` |
+| 2 | ~~Prices shown to guests (signed out)?~~ | **Decided 9 Dec 2026 (Ken, Nathan): shown to everyone, from the first screen.** | `prices_public()` + column grant, see `docs/BUYING-AND-PARTNERS.md` |
 | 3 | ~~Booking fee refunded when an event is cancelled?~~ | **Decided 30 Nov 2026 (Richard and Nathan): cancelled events get a 100% refund of everything the customer paid, booking fee included, made automatically. Chargeback risk is carried in the forecasts.** | `server/refunds.ts` `cancellationRefundPence()`, used by `api/ops.ts` `refundOrder()`; page `/legal/refunds` |
 | 4 | ~~Renewal reminder timing~~ | Withdrawn 24 Nov 2026 (no subscriptions). | |
 | 5 | ~~Company footer details for emails~~ | **Set 9 Dec 2026:** Doorstep is a trading name of Ernest Entertainment Group Ltd, company no. 16383359, 1st Floor, 36 King Street, Bristol BS1 4DZ (defaults in `server/env.ts`; `COMPANY_*` env vars override) | `COMPANY_*` env vars |
@@ -15,9 +15,9 @@ The code runs with the defaults shown, so none of these blocks Friday.
 | 9 | Tramshed real box-office contact | Test recipient nathan@ernestpromotions.com | `venue_closeoff_settings` |
 | 10 | Google sign-in (Base44 had it) | Email and password only | Supabase Auth providers |
 
-## Compliance quick wins (Ken, approved 8 Dec 2026), still to decide
+## Compliance quick wins (Ken, approved 8 Dec 2026)
 
-Built with the defaults shown; the draft terms at `/legal/terms` highlight each one as "To confirm".
+**Answered by Ken, 9 Dec 2026 (Nathan approved):** Q1 6 per account stays the default, raised per event for family block bookings (admin `/ops` > Ticket limits); Q2 no refund for change of mind; Q3 the account holder attends with every ticket; Q5 an 18+ account holder may book for children at family shows if they attend (assumed, being confirmed with Ken); Q6 prices shown to everyone. Q4 is still open.
 
 | # | Question | Default in the code |
 | --- | --- | --- |

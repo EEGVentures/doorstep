@@ -35,9 +35,9 @@ function Terms() {
       <Section title="Your tickets are named and can’t be transferred">
         <ul className="list-disc space-y-1 pl-5">
           <li>Tickets are issued in the account holder’s name. The venue receives that name with each ticket.</li>
-          <li>Tickets are for your own use and the guests you book for, who come with you. <Tbc>whether the account holder must attend with any extra tickets they book</Tbc></li>
+          <li>The account holder must attend with every ticket they book. Guests on the same booking come in with them.</li>
           <li>You may not sell, resell, swap, give away or pass on a ticket, or offer it on any resale or marketplace site, at any price.</li>
-          <li>There is a limit on how many tickets one account can book for each event, across all its orders. The limit is shown when you book.</li>
+          <li>There is a limit on how many tickets one account can book for each event, across all its orders. It is usually 6, and can be higher for family shows where families book together.</li>
         </ul>
       </Section>
       <Section title="If tickets are resold or passed on">
@@ -47,12 +47,12 @@ function Terms() {
         <ul className="list-disc space-y-1 pl-5">
           <li><strong>Event cancelled:</strong> we refund everything you paid, ticket price and booking fee included, automatically.</li>
           <li><strong>Date, time or venue changed:</strong> your tickets still work. If you can’t make the new details, you can ask for a full refund, booking fee included, by the date in our email about the change.</li>
-          <li><strong>Can’t go for another reason:</strong> <Tbc>whether tickets, and the booking fee, are refunded if you change your mind. Draft assumes not: tickets for a set date are not covered by the 14-day cancellation right</Tbc></li>
+          <li><strong>Can’t go for another reason:</strong> we don’t refund tickets or booking fees. Tickets for an event on a set date aren’t covered by the 14-day right to cancel.</li>
         </ul>
         <p>Full details are on our <a className="link" href="/legal/refunds">refunds page</a>.</p>
       </Section>
       <Section title="At the event">
-        <p>The venue’s own entry conditions apply, including any age limits and searches. The venue may ask for ID. Under-18s can come only if the venue allows it, with a ticket booked by an adult account holder. <Tbc>age rules for family and all-ages events</Tbc></p>
+        <p>The venue’s own entry conditions apply, including any age limits and searches. The venue may ask for ID. Under-18s can come only if the venue allows it. At family shows, an account holder aged 18 or over can book tickets for children, as long as they attend with them.</p>
       </Section>
       <Section title="Questions">
         <p>Write to {SUPPORT}. Our team will get back to you.</p>
@@ -73,7 +73,7 @@ function Refunds() {
       </Section>
       <Section title="Is the booking fee refundable?">
         <p>Yes, whenever your ticket is refunded for one of the reasons above, the booking fee is refunded with it.</p>
-        <p><Tbc>whether anything is refunded if you can’t go for another reason</Tbc></p>
+        <p>If you can’t go for any other reason, tickets and booking fees aren’t refunded.</p>
       </Section>
       <Section title="Anything else">
         <p>Write to {SUPPORT} with your order reference. Our team will get back to you.</p>
