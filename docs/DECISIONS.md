@@ -15,6 +15,19 @@ The code runs with the defaults shown, so none of these blocks Friday.
 | 9 | Tramshed real box-office contact | Test recipient nathan@ernestpromotions.com | `venue_closeoff_settings` |
 | 10 | Google sign-in (Base44 had it) | Email and password only | Supabase Auth providers |
 
+## Compliance quick wins (Ken, approved 8 Dec 2026), still to decide
+
+Built with the defaults shown; the draft terms at `/legal/terms` highlight each one as "To confirm".
+
+| # | Question | Default in the code |
+| --- | --- | --- |
+| Q1 | Tickets per account per event | 6 (same as the per-order limit), per event in `events.max_tickets_per_account` |
+| Q2 | Refund if the customer can't go (change of mind), and the booking fee in that case | Not refunded (draft wording); cancelled or changed events stay 100% incl. booking fee |
+| Q3 | Must the account holder attend with every extra ticket they book? | Terms draft says guests come with you |
+| Q4 | Refund when tickets are cancelled for resale | Not stated |
+| Q5 | Under-18s at family / all-ages shows | Venue's policy, ticket booked by an adult |
+| Q6 | Prices for signed-out visitors (decision 2 above) | Still signed-in only; every shown price says "total, fees included" |
+
 ## Email placeholders to fill before launch (agreed 5 Nov 2026)
 
 The service emails (ten now that the membership-active and renewal-reminder emails are gone) are being rebuilt in the new app style with clearly marked placeholders, so the design work doesn't wait on these answers. Each placeholder is a `{{TBC:...}}` token that shows highlighted in previews. A launch check will fail the production build while any token remains.

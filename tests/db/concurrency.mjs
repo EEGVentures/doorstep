@@ -14,7 +14,7 @@ await admin.query(`
 `);
 const users = [];
 for (let i = 0; i < N; i++) {
-  const { rows } = await admin.query(`insert into auth.users (email) values ($1) returning id`, [`racer${i}@test.local`]);
+  const { rows } = await admin.query(`insert into auth.users (email, raw_user_meta_data) values ($1, '{"first_name":"Race","last_name":"Fan","over_18":true}') returning id`, [`racer${i}@test.local`]);
   users.push(rows[0].id);
 }
 const clients = await Promise.all(users.map(async () => { const c = new pg.Client({ connectionString: url }); await c.connect(); return c; }));

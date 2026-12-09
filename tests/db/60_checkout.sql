@@ -3,8 +3,8 @@
 set client_min_messages = warning;
 
 insert into auth.users (id, email, raw_user_meta_data) values
-  ('00000000-0000-0000-0000-0000000006a1', 'buyer@checkout.test', '{"first_name":"Bea","last_name":"Buyer"}'),
-  ('00000000-0000-0000-0000-0000000006a2', 'other@checkout.test', '{}');
+  ('00000000-0000-0000-0000-0000000006a1', 'buyer@checkout.test', '{"first_name":"Bea","last_name":"Buyer","over_18":true}'),
+  ('00000000-0000-0000-0000-0000000006a2', 'other@checkout.test', '{"first_name":"Otto","last_name":"Other","over_18":true}');
 insert into public.venues (id, slug, name, city) values
   ('10000000-0000-0000-0000-0000000006a1', 'checkout-test-venue', 'Checkout Hall', 'Bristol');
 insert into public.events (id, slug, venue_id, title, starts_at, doors_at, status) values

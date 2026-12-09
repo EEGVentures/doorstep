@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { getConsent } from './consent';
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string) { super(message); }
@@ -20,8 +21,14 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   return json as T;
 }
 
-/** A random first-party id so partner reports count unique visitors without fingerprinting. */
+/**
+ * A random first-party id so partner reports count unique visitors without fingerprinting.
+ * Kept on the device only after "Accept all" on the cookie banner; otherwise a fresh id per page,
+ * so the visit is still counted but not linked to later visits.
+ */
+let pageVisitorId: string | null = null;
 export function visitorId() {
+  if (getConsent() !== 'all') return (pageVisitorId ??= crypto.randomUUID());
   try {
     let id = localStorage.getItem('ds_vid');
     if (!id) { id = crypto.randomUUID(); localStorage.setItem('ds_vid', id); }

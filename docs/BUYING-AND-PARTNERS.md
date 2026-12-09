@@ -7,6 +7,8 @@
 1. **Direct route.** Anyone signed in can book any on-sale event. Up to 6 tickets per order by default. Recorded as `route = 'direct'`.
 2. **Partner route.** A visitor arrives on an event-specific partner link (`/go/CODE`), for example from Blue Light Card or Tickets for Good. The page opens with the partner's own welcome header (`partners.welcome_title` / `welcome_line`, e.g. "Thank you to our Blue Light services!"). They create a free account and book. **No upsell before purchase** (Nathan, 4 Nov 2026). Recorded as `route = 'affiliate'` with the link, for partner reporting.
 
+**Account rules (Ken's compliance quick wins, 8 Dec 2026).** `create_reservation()` refuses an account that is suspended (`DS_ACCOUNT_SUSPENDED`), has not confirmed it is 18 or over (`DS_AGE_UNCONFIRMED`, a yes at sign-up, never a date of birth) or has no first and last name (`DS_NAME_REQUIRED`; tickets are named). Each event has `max_tickets_per_account` (default 6), counted across all of an account's valid tickets for that event (`DS_ACCOUNT_LIMIT`). Older accounts confirm age and name once, in the booking panel. Admins suspend or reinstate an account on `/ops` (audited, reason required).
+
 The database decides the route (`create_reservation()`): a valid link for that event makes it a partner order; otherwise it is direct. An account can hold stock for at most 3 events at once, and a new hold on an event replaces the earlier one (`DS_HOLD_LIMIT`, security review 24 Nov 2026). A link is valid when its partner is admin-approved, the link is active, and the event's sales have not closed (or the link's own expiry, if set).
 
 ## Paying (ticket-only checkout, 30 Nov 2026)

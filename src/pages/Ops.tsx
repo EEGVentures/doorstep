@@ -77,6 +77,40 @@ function DoorTests({ events }: { events: Dash['upcomingEvents'] }) {
   );
 }
 
+/** Admins: suspend an account that resells tickets (terms, draft 8 Dec 2026), or reinstate it. Audited. */
+function AccountSuspension() {
+  const [email, setEmail] = useState('');
+  const [reason, setReason] = useState('');
+  const [msg, setMsg] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  async function run(action: 'suspend-account' | 'reinstate-account') {
+    setMsg(null);
+    try {
+      await api(`ops?action=${action}`, { body: { email, reason } });
+      setMsg({ tone: 'success', text: action === 'suspend-account' ? `${email} is suspended and cannot book. Refund or cancel any tickets separately.` : `${email} can book again.` });
+    } catch (e) {
+      setMsg({ tone: 'error', text: e instanceof ApiError ? e.message : 'That did not work. Try again.' });
+    }
+  }
+  const ready = email.includes('@') && reason.trim().length >= 3;
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xl font-semibold">Suspend an account</h2>
+      <div className="card space-y-3 p-4">
+        <p className="text-sm text-muted">For accounts that resell or pass on tickets. A suspended account cannot book. Admins only.</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div><label className="label" htmlFor="sus-email">Account email</label><input id="sus-email" type="email" className="field" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+          <div><label className="label" htmlFor="sus-reason">Reason (kept in the audit log)</label><input id="sus-reason" className="field" maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} /></div>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <button className="btn-secondary" disabled={!ready} onClick={() => run('suspend-account')}>Suspend</button>
+          <button className="btn-secondary" disabled={!ready} onClick={() => run('reinstate-account')}>Reinstate</button>
+        </div>
+        {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
+      </div>
+    </section>
+  );
+}
+
 export default function Ops() {
   const profile = useProfile();
   const q = useQuery({ queryKey: ['ops'], enabled: ['ops', 'admin'].includes(profile.data?.role ?? ''), queryFn: () => api<Dash>('ops?action=dashboard') });
@@ -130,6 +164,7 @@ export default function Ops() {
           </div>
         </section>
         <DoorTests events={q.data.upcomingEvents ?? []} />
+        {profile.data?.role === 'admin' && <AccountSuspension />}
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">Close-offs waiting for venue confirmation</h2>
           {q.data.closeoffsAwaitingAck.length === 0 ? <p className="text-muted">None.</p> : (

@@ -35,8 +35,8 @@ describe('close-off schedule (Tramshed defaults)', () => {
 });
 
 const t = (id: string, status: 'valid' | 'revoked', code = id.toUpperCase().padEnd(12, 'X')): TicketRow => ({
-  ticket_id: id, barcode: code, status, ticket_type: 'General admission', unit_price_pence: 1260, order_ref: 'DS-ABC234',
-  holder_first_name: 'Sam', holder_last_name: 'O"Neil', issued_at: '2027-02-01T10:00:00Z',
+  ticket_id: id, barcode: code, status, ticket_type: 'General admission',
+  holder_first_name: 'Sam', holder_last_name: 'O"Neil',
 });
 
 describe('report contents', () => {
@@ -60,9 +60,11 @@ describe('report contents', () => {
       id: 'ev1', title: 'Gig, "Live"', venue_name: 'Tramshed', doors_at: new Date('2027-02-12T19:00:00Z'), timezone: 'Europe/London',
     }, 3);
     const [head, row] = csv.trim().split('\r\n');
-    expect(head).toBe('barcode,status,event_id,event_name,venue_name,doors_local,ticket_type,ticket_price,order_ref,holder_first_name,holder_last_name,issued_at,report_version');
+    expect(head).toBe('barcode,status,event_id,event_name,venue_name,doors_local,ticket_type,holder_first_name,holder_last_name,report_version');
     expect(head.split(',')).toEqual([...CLOSEOFF_HEADER]);
-    expect(row).toBe('"ABCDEFGH2345","valid","ev1","Gig, ""Live""","Tramshed","2027-02-12T19:00:00+00:00","General admission","12.60","DS-ABC234","Sam","O""Neil","2027-02-01T10:00:00.000Z","3"');
+    expect(row).toBe('"ABCDEFGH2345","valid","ev1","Gig, ""Live""","Tramshed","2027-02-12T19:00:00+00:00","General admission","Sam","O""Neil","3"');
+    // Door lists carry the holder's name and ticket ID only: no contact details, order reference or price.
+    expect(head).not.toMatch(/email|phone|address|postcode|order|price|issued/);
     expect(sha256).toMatch(/^[0-9a-f]{64}$/);
   });
 });

@@ -1,5 +1,5 @@
 // Partner show links (/go/CODE), e.g. from Blue Light Card or Tickets for Good.
-// Each partner gets its own welcome header (Nathan, 5 Nov 2026). The visitor signs up with a free
+// Each partner gets its own welcome header (Nathan, 5 Nov 2026). The visitor makes an
 // account (so we capture them, with consent), books and pays. No upsell before purchase.
 import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -50,7 +50,7 @@ export default function PartnerLink() {
           : (
             <>
               <h2 className="text-xl font-semibold">Book your tickets</h2>
-              <p className="text-sm text-muted">Create a free account so we can send your tickets. It takes a minute.</p>
+              <p className="text-sm text-muted">Make an account so we can send your tickets. It takes a minute.</p>
               <AuthForm source="affiliate_checkout" cta="Continue to tickets" onDone={() => q.refetch()} />
             </>
           )}

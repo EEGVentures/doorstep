@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth';
-import { eventDateLong, eventTime, pounds2 } from '@/lib/format';
+import { ALL_IN, eventDateLong, eventTime, pounds2 } from '@/lib/format';
 import { photoName } from '@/components/EventTile';
 import { BottomSheet } from '@/components/BottomSheet';
 import { Loader, Notice, PrimaryLink } from '@/components/ui';
@@ -77,7 +77,7 @@ export function BuyBar({ from, label, onOpen, disabled, tucked }: { from: number
     <div className="buybar fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden" data-tucked={tucked || undefined} aria-hidden={tucked || undefined}>
       <div className="glass mx-auto flex max-w-xl items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2">
         <div className="leading-tight">
-          {from != null ? <><p className="text-xs text-muted">From</p><p className="font-semibold tabular-nums">{pounds2(from)}</p></> : <p className="text-sm font-medium">Tickets</p>}
+          {from != null ? <><p className="font-semibold tabular-nums">From {pounds2(from)}</p><p className="text-xs text-muted">{ALL_IN}</p></> : <p className="text-sm font-medium">Tickets</p>}
         </div>
         <button className="btn-primary" onClick={onOpen} disabled={disabled}><span className="!px-5 !py-2.5">{label}<span className="arrow" aria-hidden="true">→</span></span></button>
       </div>
@@ -99,12 +99,12 @@ function GuestTickets({ types, here }: { types: TicketTypeView[]; here: string }
           {types.map((t) => (
             <li key={t.id} className="flex items-center justify-between gap-3 px-4 py-3">
               <span className={`font-medium ${t.available ? '' : 'text-muted line-through'}`}>{t.name}</span>
-              <span className="text-sm tabular-nums text-muted">{!t.available ? 'Sold out' : priced ? pounds2(t.price_pence + t.fee_pence) : 'Sign in for price'}</span>
+              <span className="text-sm tabular-nums text-muted">{!t.available ? 'Sold out' : priced ? `${pounds2(t.price_pence + t.fee_pence)} total` : 'Sign in for price'}</span>
             </li>
           ))}
         </ul>
       )}
-      <p className="text-muted">{priced ? 'Booking needs a free Doorstep account. It takes a minute.' : 'Prices are shown once you sign in. Your account is free and takes a minute.'}</p>
+      <p className="text-muted">{priced ? 'Prices include all fees. Booking needs a Doorstep account, which takes a minute to make.' : 'Prices are shown once you sign in, with all fees included. Making an account takes a minute.'}</p>
       <PrimaryLink to={`/signin?next=${encodeURIComponent(here)}`}>{priced ? 'Sign in to book' : 'Sign in to see prices'}</PrimaryLink>
     </>
   );
