@@ -8,7 +8,7 @@ The code runs with the defaults shown, so none of these blocks Friday.
 | 2 | Prices shown to guests (signed out)? | Signed-in only | `prices_public()` + column grant, see `docs/BUYING-AND-PARTNERS.md` |
 | 3 | ~~Booking fee refunded when an event is cancelled?~~ | **Decided 30 Nov 2026 (Richard and Nathan): cancelled events get a 100% refund of everything the customer paid, booking fee included, made automatically. Chargeback risk is carried in the forecasts.** | `server/refunds.ts` `cancellationRefundPence()`, used by `api/ops.ts` `refundOrder()`; page `/legal/refunds` |
 | 4 | ~~Renewal reminder timing~~ | Withdrawn 24 Nov 2026 (no subscriptions). | |
-| 5 | Company footer details for emails | Placeholders | `COMPANY_*` env vars |
+| 5 | ~~Company footer details for emails~~ | **Set 9 Dec 2026:** Doorstep is a trading name of Ernest Entertainment Group Ltd, company no. 16383359, 1st Floor, 36 King Street, Bristol BS1 4DZ (defaults in `server/env.ts`; `COMPANY_*` env vars override) | `COMPANY_*` env vars |
 | 6 | Affiliate commission | Not calculated; statements carry the figures | `server/partners.ts` |
 | 7 | Barcode format | 12 characters, A–Z and 2–9 without lookalikes, QR | `generate_barcode()` |
 | 8 | Email confirmation at sign-up | **Decided 4 Nov: off**, for partner and own traffic alike. Marketing emails should still go only to addresses that have opened or clicked a Doorstep email, since sign-up addresses are not verified. | `supabase/config.toml` |
@@ -37,7 +37,7 @@ The service emails (ten now that the membership-active and renewal-reminder emai
 | ~~`{{TBC:membership_price}}`~~ | Withdrawn 24 Nov 2026: no membership. | |
 | ~~`{{TBC:fee_refund_policy}}`~~ | Resolved 30 Nov 2026: full refund, booking fees included. The event-cancelled, event-changed and refund-issued emails already say so. The solicitor still reviews the full terms. | |
 | ~~`{{TBC:renewal_reminder_days}}`~~ | Withdrawn 24 Nov 2026 with the renewal reminder email. | |
-| `{{TBC:company_footer}}` | Every email footer (registered name, number, address) | Nathan, once Doorstep Tickets Ltd details are final |
+| ~~`{{TBC:company_footer}}`~~ | Resolved 9 Dec 2026: Ernest Entertainment Group Ltd details, see decision 5. | |
 
 ## Service emails (updated 25 Nov 2026)
 

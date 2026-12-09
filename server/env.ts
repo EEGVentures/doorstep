@@ -33,9 +33,9 @@ const schema = z.object({
   EMAIL_TEST_ALLOWLIST: emailList(),
   EMAIL_TEST_CC: emailList(),
   EMAIL_ASSET_BASE: z.string().url().optional(),
-  COMPANY_LEGAL_NAME: z.string().default('[Company legal name TBC]'),
-  COMPANY_NUMBER: z.string().default('[Company number TBC]'),
-  COMPANY_ADDRESS: z.string().default('[Registered address TBC]'),
+  COMPANY_LEGAL_NAME: z.string().default('Ernest Entertainment Group Ltd'),
+  COMPANY_NUMBER: z.string().default('16383359'),
+  COMPANY_ADDRESS: z.string().default('1st Floor, 36 King Street, Bristol BS1 4DZ'),
 
   // Close-off reports: venues only receive them when this is "true" AND the venue is enabled.
   CLOSEOFF_LIVE_SENDING: z.enum(['true', 'false']).default('false'),

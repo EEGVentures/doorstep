@@ -161,7 +161,7 @@ def signoff(line, supa=False):
 
 def footer(reason, supa=False):
     company = ('Doorstep · doorsteptickets.com' if supa
-               else '{{company_legal_name}} · {{company_address}} · Company no. {{company_number}}')
+               else 'Doorstep is a trading name of {{company_legal_name}} · {{company_address}} · Company no. {{company_number}}')
     tag = (f'Good nights out, <span style="background-image:linear-gradient(90deg,{CORAL},{AMBER});background-repeat:no-repeat;'
            f'background-position:0 94%;padding-bottom:2px;background-size:100% 4px">on your Doorstep.</span>')
     return f'''<tr><td style="padding:28px 6px 6px;font-family:{DISP};font-size:18px;font-weight:600;color:{INK}">{tag}</td></tr>
