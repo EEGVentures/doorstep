@@ -1,6 +1,7 @@
 // Server-only configuration. Never import this from src/ (browser code).
 // Anything prefixed VITE_ is bundled into the browser, so secrets never use that prefix.
 import { z } from 'zod';
+import { parseServiceAccount } from './googleWalletKey.js';
 
 /** "a@x.com, b@y.com" -> ['a@x.com', 'b@y.com'], lower-cased. */
 export const splitEmails = (v: string | undefined) => (v ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
@@ -43,6 +44,15 @@ const schema = z.object({
   CLOSEOFF_TEST_RECIPIENT: emailList(),
 
   CRON_SECRET: z.string().min(16),
+
+  // Google Wallet door passes. The issuer id is not a secret (Pay & Wallet console, 11 Dec 2026).
+  // The service account key (the JSON file Google Cloud gives you, raw or base64) is, so it lives in
+  // Vercel env vars only. Without it, "Add to Google Wallet" is simply unavailable.
+  GOOGLE_WALLET_ISSUER_ID: z.string().regex(/^\d{10,25}$/).default('3388000000023249130'),
+  GOOGLE_WALLET_SERVICE_ACCOUNT: z.string().optional().transform((v, ctx) => {
+    if (!v) return undefined;
+    try { return parseServiceAccount(v); } catch (e) { ctx.addIssue({ code: 'custom', message: (e as Error).message }); return z.NEVER; }
+  }),
 
 });
 

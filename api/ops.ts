@@ -9,6 +9,12 @@ import { cancellationRefundPence } from '../server/refunds.js';
 import { statementCsv, statementSummary, type LedgerRow } from '../server/partners.js';
 import { sendTestCloseoff } from '../server/closeoff-runner.js';
 import { normaliseDoorCode } from '../server/doorcheck.js';
+import { expireGoogleWalletPasses, syncGoogleWalletEvent } from '../server/googleWallet.js';
+
+/** Wallet updates never block a refund or an event change; a failure is logged (status only) and the in-app pass stays right. */
+async function walletSideEffect(what: string, run: () => Promise<unknown>) {
+  try { await run(); } catch (e) { console.error(`Google Wallet ${what}:`, (e as Error).message); }
+}
 
 // Partner link codes come from a cryptographic random source, so nobody can predict or
 // enumerate another partner's link (6 characters from 32 symbols = about 1 billion codes).
@@ -40,6 +46,7 @@ async function refundOrder(orderId: string, reason: string, actor: string) {
   });
   if (error) throw fromDbError(error);
   await cancelPendingOrderEmails(o.id);
+  await walletSideEffect('expire passes', () => expireGoogleWalletPasses(o.id));
   return { order: updated, amount };
 }
 
@@ -102,6 +109,7 @@ export default handler(['GET', 'POST'], async (req, res) => {
       const { data: after, error } = await db().from('events').update(patch).eq('id', b.eventId).select(sel).single();
       if (error) throw fromDbError(error);
       await audit(staff.id, 'event.change', 'event', b.eventId, { ...patch, reason: b.reason });
+      await walletSideEffect('update event', () => syncGoogleWalletEvent(b.eventId));
       type Ev = { starts_at: string; doors_at: string; venue_id: string; venue: { name: string; city: string; timezone: string } };
       const describe = (e: Ev) => `${dateLong(new Date(e.starts_at), e.venue.timezone)}, doors ${timeOf(new Date(e.doors_at), e.venue.timezone)}, ${e.venue.name}, ${e.venue.city}`;
       const was = before as unknown as Ev, now = after as unknown as Ev;

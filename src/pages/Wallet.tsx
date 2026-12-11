@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth';
 import { eventDateLong, eventTime } from '@/lib/format';
 import { Empty, Loader, Notice, PrimaryLink } from '@/components/ui';
+import { api } from '@/lib/api';
 
 type WalletTicket = {
   id: string; status: 'valid' | 'revoked'; order_ref: string; ticket_type: string; event_title: string; event_slug: string;
@@ -40,7 +41,42 @@ function countdown(ms: number) {
 /** Nathan's copy rule (5 Nov 2026): wherever "door pass" appears, follow it with this line. */
 export const PASS_LINE = 'Your digital ticket, in the Doorstep app, Apple Wallet and Google Wallet.';
 
-function DoorPass({ t }: { t: WalletTicket }) {
+/** Shown once Google Wallet is set up for this deployment (VITE_GOOGLE_WALLET=on; not a secret). */
+export const GOOGLE_WALLET_ON = import.meta.env.VITE_GOOGLE_WALLET === 'on';
+
+/**
+ * "Add to Google Wallet" for one order. The server checks the order is ours, writes the passes to
+ * Google and answers with the save link; we just follow it. Google groups an order's tickets together.
+ * TODO before the publishing request: swap the label for Google's official button artwork
+ * (public/brand/wallet/, see docs/GOOGLE-WALLET.md).
+ */
+function GoogleWalletButton({ orderRef, auto }: { orderRef: string; auto: boolean }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const fired = useRef(false);
+  const add = async () => {
+    setBusy(true); setError('');
+    try {
+      const { url } = await api<{ url: string }>('google-wallet', { body: { orderRef } });
+      window.location.assign(url);
+    } catch (e) {
+      setError((e as Error).message); setBusy(false);
+    }
+  };
+  // From the order email's Google Wallet button (/wallet?order=REF&add=google): go straight there.
+  useEffect(() => { if (auto && !fired.current) { fired.current = true; void add(); } }, [auto]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <div className="mt-3 text-center">
+      <button type="button" onClick={add} disabled={busy} aria-label="Add to Google Wallet"
+        className="press inline-flex min-h-[48px] items-center gap-2 rounded-full bg-black px-6 font-medium text-white disabled:opacity-60">
+        {busy ? 'Opening Google Wallet…' : 'Add to Google Wallet'}
+      </button>
+      {error && <p className="mt-2 text-sm text-muted" role="alert">{error}</p>}
+    </div>
+  );
+}
+
+function DoorPass({ t, walletButton }: { t: WalletTicket; walletButton?: React.ReactNode }) {
   const doors = new Date(t.doors_at).getTime();
   const now = useNow(doors - Date.now() < 86400e3);
   const left = countdown(doors - now);
@@ -86,6 +122,7 @@ function DoorPass({ t }: { t: WalletTicket }) {
         </div>
       </article>
       <span className="doorstep-line" aria-hidden="true" />
+      {!revoked && revealed && walletButton}
     </li>
   );
 }
@@ -133,7 +170,8 @@ export default function Wallet() {
     },
   });
   if (!ready) return <Loader />;
-  if (!session) return <Navigate to="/signin?next=/wallet" replace />;
+  // Keep ?order=…&add=google through sign-in, so the order email's wallet buttons still land.
+  if (!session) return <Navigate to={`/signin?next=${encodeURIComponent(`/wallet${window.location.search}`)}`} replace />;
 
   const paidRef = params.get('order');
   const upcoming = (q.data ?? []).filter((t) => new Date(t.starts_at).getTime() > Date.now() - 6 * 3600_000);
@@ -151,7 +189,14 @@ export default function Wallet() {
       {q.isError && <div className="card flex items-center justify-between gap-3 p-6"><p className="font-medium">We couldn’t load your passes.</p><button className="btn-secondary !py-2" onClick={() => q.refetch()}>Try again</button></div>}
       {q.isSuccess && upcoming.length === 0 && !waiting && <Empty title="No nights booked yet"><div className="mt-4"><PrimaryLink to="/">Find a night out</PrimaryLink></div></Empty>}
       <ul className="grid gap-8 md:grid-cols-2 lg:max-w-4xl">
-        {upcoming.map((t) => <DoorPass key={t.id} t={t} />)}
+        {upcoming.map((t, k) => {
+          // One Google Wallet button per order, under its first pass.
+          const first = upcoming.findIndex((x) => x.order_ref === t.order_ref) === k;
+          const button = GOOGLE_WALLET_ON && first
+            ? <GoogleWalletButton orderRef={t.order_ref} auto={params.get('add') === 'google' && paidRef === t.order_ref} />
+            : undefined;
+          return <DoorPass key={t.id} t={t} walletButton={button} />;
+        })}
       </ul>
     </div>
   );
