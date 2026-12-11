@@ -19,6 +19,7 @@ The Base44 export (Oct 2026) is the reference. Everything below is listed in rou
 | ProducerOneSheet, AdminGuide, mockups | Not needed for launch | |
 | Six more launch emails | **To write** | Confirm email, sign-in/reset, event changed, refund issued (membership cancelled and payment failed dropped 24 Nov 2026) |
 | Apple Wallet pass | **To build (Dec)** | Needs Pass Type ID certificate; see docs/08 section 4 |
+| Google Wallet pass | **Built (11 Dec), off until keys are set** | docs/GOOGLE-WALLET.md: Cloud service account, then publishing access by mid-Jan |
 | Expo iOS app | **To build (Dec)** | Same API and entitlement |
 
 ## SEO build (16 to 27 Nov 2026, about 3 to 4 days)

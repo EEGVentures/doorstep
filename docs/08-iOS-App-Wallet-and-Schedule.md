@@ -47,7 +47,7 @@ Source: [App Review Guidelines](https://developer.apple.com/app-store/review/gui
 - The pass is generated server-side on Vercel and signed with a Pass Type ID certificate from the company's Apple Developer account. The certificate and keys live only in Vercel environment variables, never in Git or `VITE_` variables.
 - The pass is available as soon as the order is paid (changed from the 48-hour reveal on 25 Nov 2026). It carries the same exact barcode string that goes in the venue close-off report, as a QR code (the standard format in section 5a).
 - Passes support Wallet's update web service: a refunded or cancelled ticket's pass is voided, and a reissued ticket gets a new pass with a new code.
-- Google Wallet: APPROVED FOR LAUNCH (Nathan, 30 Nov 2026). Built alongside the Apple pass: Google Wallet API Event Ticket class, one object per valid ticket with the same QR value, signed "Save to Google Wallet" links from the wallet page, and objects expired on refund or cancellation. Needs a Google Wallet issuer account (Nathan) and a Google Cloud service account whose key lives only in Vercel env vars.
+- Google Wallet: APPROVED FOR LAUNCH (Nathan, 30 Nov 2026). Built alongside the Apple pass: Google Wallet API Event Ticket class, one object per valid ticket with the same QR value, signed "Save to Google Wallet" links from the wallet page, and objects expired on refund or cancellation. Needs a Google Wallet issuer account (Nathan) and a Google Cloud service account whose key lives only in Vercel env vars. Built 11 Dec 2026; setup and publishing steps in `docs/GOOGLE-WALLET.md`.
 
 ## 5. Barcode and close-off rules to add to `docs/06`
 
