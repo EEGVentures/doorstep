@@ -198,6 +198,29 @@ export default handler(['GET', 'POST'], async (req, res) => {
       await audit(staff.id, 'affiliate_link.create', 'affiliate_link', data.id, { code });
       return { ...data, url: `${process.env.SITE_URL ?? ''}/go/${code}` };
     }
+    case 'import-events': {
+      // Staff event upload: one event from the form, or many from the template spreadsheet (Nathan, 14 Dec 2026).
+      // commit false = preview (nothing kept). commit true = all or nothing. Every rule is in staff_import_events().
+      const money = z.number().int().min(0).max(100_000);
+      const b = bodyOf(req, z.object({
+        commit: z.boolean().default(false),
+        events: z.array(z.object({
+          title: z.string().max(200), category: z.string().max(40),
+          venue: z.object({ name: z.string().max(120), city: z.string().max(80), postcode: z.string().max(12).optional(), address: z.string().max(200).optional() }),
+          date: z.string().max(10), doors: z.string().max(5), starts: z.string().max(5),
+          description: z.string().max(4000).optional(), image_url: z.string().max(500).optional(), promoter: z.string().max(120).optional(),
+          max_per_account: z.number().int().min(1).max(50).default(6),
+          status: z.enum(['draft', 'on_sale']).default('draft'), visibility: z.enum(['public', 'unlisted']).default('public'),
+          ticket_types: z.array(z.object({
+            name: z.string().max(80), total_pence: money, fee_pence: money.default(0), face_value_pence: money.nullable().optional(),
+            capacity: z.number().int().min(0).max(100_000),
+          })).max(20),
+        })).min(1).max(500),
+      }).parse);
+      const { data, error } = await db().rpc('staff_import_events', { p_actor: staff.id, p_events: b.events, p_commit: b.commit });
+      if (error) throw fromDbError(error);
+      return data;
+    }
     case 'door-test-closeoff': {
       // Emails the event's current valid tickets as the standard close-off CSV, now, to the internal
       // test recipients only (never the venue). For door tests before the scheduled reports run.
