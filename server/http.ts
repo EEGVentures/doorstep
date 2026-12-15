@@ -24,6 +24,9 @@ const DB_ERRORS: Record<string, [number, string]> = {
   DS_HOLD_LIMIT: [429, 'You have tickets on hold for a few nights already. Finish or cancel one of those first.'],
   DS_ORDER_NOT_FOUND: [404, 'Order not found.'],
   DS_REFUND_TOO_LARGE: [400, 'The refund is larger than the amount paid.'],
+  DS_FORBIDDEN: [403, 'Only Doorstep staff can do that.'],
+  DS_IMPORT_EMPTY: [400, 'There are no events to add.'],
+  DS_IMPORT_TOO_MANY: [400, 'Add at most 500 events at a time. Split the spreadsheet and import each part.'],
 };
 
 export function fromDbError(err: { message?: string } | null | undefined): HttpError {

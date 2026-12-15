@@ -1,7 +1,7 @@
 // Operations dashboard (ops and admin only; the server checks the role on every call).
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { api, ApiError } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { useProfile } from '@/lib/auth';
@@ -172,7 +172,10 @@ export default function Ops() {
   const partners = [...new Map((q.data?.affiliateLinks ?? []).map((l) => [l.partner_id, l.partner_name])).entries()];
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold">Operations</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">Operations</h1>
+        <Link to="/ops/events" className="btn-secondary">Add events</Link>
+      </div>
       {q.isPending && <Loader />}
       {q.data && (<>
         {q.data.orderExceptions.length > 0 && (

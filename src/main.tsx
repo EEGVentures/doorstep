@@ -13,6 +13,7 @@ import Wallet from './pages/Wallet';
 import Account from './pages/Account';
 import SignIn from './pages/SignIn';
 import Ops from './pages/Ops';
+import OpsEvents from './pages/OpsEvents';
 import Legal from './pages/Legal';
 import Press from './pages/Press';
 import { Empty } from './components/ui';
@@ -29,6 +30,7 @@ const routes = [{
     { path: '/account', element: <Account /> },
     { path: '/signin', element: <SignIn /> },
     { path: '/ops', element: <Ops /> },
+    { path: '/ops/events', element: <OpsEvents /> },
     { path: '/legal/:doc', element: <Legal /> },
     { path: '/press', element: <Press /> },
     { path: '*', element: <Empty title="Wrong door">That page doesn’t exist. Head back to what’s on near you.</Empty> },

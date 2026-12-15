@@ -2,6 +2,19 @@
 
 Doorstep staff only. Not self-service: promoters, venues and partners do not log in. Roles are set by an admin, never self-assigned (enforced: `profiles.role` is not writable by users).
 
+**Decision (Nathan, 14 Dec 2026): no partner, promoter or venue back end or dashboard.** Only Doorstep team members have a dashboard. Partners get their tracked `/go` links and statements emailed or sent by staff; venues get close-off reports by email. The `promoter` value in `app_role` is a leftover from the Base44 model: it grants nothing (no RLS policy, page or API action accepts it), and `tests/db/80_event_import.sql` checks a promoter cannot add events.
+
+## Adding events (built 14 Dec 2026)
+
+`/ops/events` (ops and admin), linked from `/ops`. Two ways in, one set of rules:
+
+1. **One event**: a form with the event, venue and any number of ticket types.
+2. **Spreadsheet import**: download the template (`/templates/doorstep-event-import-template.xlsx` or `.csv`), fill it in, upload. The page lists problems by spreadsheet row; if there are none it shows a preview of every event (existing or new venue, dates, ticket types with totals, status) and nothing is added until **Import** is pressed. A batch is all or nothing.
+
+Template rules: one row per ticket type; a row with every event column blank is another ticket type for the event above. Category from the fixed list. Date DD/MM/YYYY, times HH:MM venue local time. **Total price £ (fees included)** is what the customer pays; **Booking fee £** is the part of it that is our fee. Max tickets per account defaults to 6 (per order = the smaller of that and 20). Status Draft (default) or On sale; Visibility Public or Unlisted. The word "free" is refused anywhere customers would see it. An unknown venue (by name and city) is created if a postcode is given.
+
+Both routes call `/api/ops?action=import-events`, which calls `staff_import_events(actor, events, commit)` in the database: role check, every rule, slugs, venue creation, audit rows (`event.import`). `commit = false` is the preview and keeps nothing. Regenerate the template with `python3 scripts/event-template/gen.py` (headers must match `COLUMNS` in `src/lib/eventImport.ts`; a unit test checks).
+
 ## Nathan's three focuses
 
 1. **Top-level admin access for Doorstep staff.** Roles `admin` and `ops` (later `finance`), two-factor sign-in for staff, every change written to `audit_events`.

@@ -12,5 +12,5 @@
     "isolatedModules": true,
     "types": ["node"]
   },
-  "include": ["api", "server", "scripts", "tests/unit", "src/lib/safeNext.ts"]
+  "include": ["api", "server", "scripts", "tests/unit", "src/lib/safeNext.ts", "src/lib/eventImport.ts", "src/lib/xlsx.ts"]
 }
