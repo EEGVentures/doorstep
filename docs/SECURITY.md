@@ -7,14 +7,14 @@ Purpose: fix what we can before the focused security test (about £2,000), so th
 
 - **Card details never touch Doorstep.** Stripe Checkout takes the payment. Prices are set on the server.
 - **Database rules (RLS) are on for every table.** A customer can read only their own orders and tickets.
-  Barcodes are readable only by the owner from 48 hours before doors. Payments, stock, refunds and
+  QR code tickets are readable only by the owner from 48 hours before doors. Payments, stock, refunds and
   partner data are server-only. Guests cannot read private tables at all once PR #1 is merged.
 - **The admin (service role) key is server-only.** Only `VITE_SUPABASE_URL` and the publishable key go to the browser.
 - **Stripe webhook checks Stripe's signature** on the raw body and processes each event once. Since 30 Nov 2026 it also
   refuses live-mode events while `ALLOW_LIVE_PAYMENTS` is off, and the database only completes an order from its own
   Checkout page, in GBP, for the exact total (`fulfil_paid_checkout()`); anything else is an exception with no tickets.
 - **No secrets in Git**, in any branch or in history. `.env` files are ignored.
-- **Order refs and barcodes are cryptographically random**, so they cannot be guessed in sequence.
+- **Order refs and QR code ticket values are cryptographically random**, so they cannot be guessed in sequence.
 - **Preview deployments are behind Vercel sign-in.** Only the real domain will be public.
 - **Partner visits store no IP address**, only a random visitor id, referrer site and UTM tags.
 
@@ -38,8 +38,8 @@ Purpose: fix what we can before the focused security test (about £2,000), so th
 3. **Staff two-step sign-in.** Require Supabase MFA (`aal2`) in `requireStaff`, so a stolen staff password
    alone cannot open the ops tools or download partner statements.
 4. **`Join.tsx` uses `next` unchecked.** It goes away with membership; if any part stays, use `safeNext`.
-5. **Close-off CSV carries barcodes as an email attachment.** Consider an expiring download link for venues
-   instead, in line with the "barcodes never in emails" rule.
+5. **Close-off CSV carries QR code ticket values as an email attachment.** Consider an expiring download link for venues
+   instead, in line with the "QR code tickets never in emails" rule.
 6. **Dependencies.** `zod` 3 (memory advisory, not reachable: no array inputs) and `react-router` 6
    (redirect advisory, covered by `safeNext`) should move to their current majors. `vitest` and
    `@vercel/node` advisories are dev-only and never shipped.
@@ -61,4 +61,4 @@ Purpose: fix what we can before the focused security test (about £2,000), so th
 ## Ask the tester to focus on
 
 Partner links (`/go/CODE`) and attribution, sign-up and sign-in, checkout (price tampering, holding stock),
-the wallet and barcode reveal time, and the ops endpoints (`/api/ops`) with a customer account.
+the wallet and QR code ticket reveal time, and the ops endpoints (`/api/ops`) with a customer account.

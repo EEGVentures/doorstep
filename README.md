@@ -32,8 +32,8 @@ npm run stripe:setup # create the ticket-payment webhook in Stripe TEST mode
 | Partner links open with the partner's welcome header and no upsell; visits, sign-ups and sales tracked per link | `src/pages/PartnerLink.tsx`, `affiliate_link_visits`, `affiliate_link_stats`, `partner_sales_ledger` |
 | Last ticket sold once | conditional stock update in `create_reservation()`; `tests/db/concurrency.mjs` |
 | Paid only on a verified Stripe event; duplicates harmless | `api/webhooks/stripe.ts`, `provider_events`, `fulfil_order()` |
-| Barcodes random, unique forever, never reused | `generate_barcode()`, `ticket_barcodes` (immutable) |
-| Barcode visible to the buyer as soon as the order is paid, own valid tickets only | RLS policy `barcodes_owner_valid` |
+| QR code ticket values random, unique forever, never reused | `generate_barcode()`, `ticket_barcodes` (immutable) |
+| QR code ticket visible to the buyer as soon as the order is paid, own valid tickets only | RLS policy `barcodes_owner_valid` |
 | One standard close-off CSV, versioned, sold-out events included | `server/closeoff.ts`, `server/closeoff-runner.ts` |
 | No live payments, venue sends or real customer emails by accident | `ALLOW_LIVE_PAYMENTS`, `CLOSEOFF_LIVE_SENDING`, `EMAIL_SANDBOX_TO` in `server/env.ts` |
 

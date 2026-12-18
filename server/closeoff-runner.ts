@@ -132,7 +132,7 @@ ${label} for <strong>${a.ev.title}</strong> at ${a.venueName}.</p>
   : `<li>Report version: ${a.version}</li><li>Total valid tickets: ${a.picked.validTotal}</li>
 <li>Added since last version: ${a.picked.added}</li><li>Revoked since last version: ${a.picked.revoked}</li>`}</ul>
 <p>Valid tickets in this file by type:</p><ul>${byType || '<li>None</li>'}</ul>
-<p>Import the attached CSV into your scanner as usual. Barcodes are QR codes carrying the <code>barcode</code> value. Rows marked <code>revoked</code> must be refused at the door.</p>
+<p>Import the attached CSV into your scanner as usual. Every ticket is a QR code ticket; the QR code carries the value in the <code>barcode</code> column. Rows marked <code>revoked</code> must be refused at the door.</p>
 <p>Please reply to confirm the import. Doorstep operations</p>`;
   const resend = new Resend(e.RESEND_API_KEY);
   const stamp = a.sentAt ? `-${a.sentAt.toISOString().slice(0, 16).replace(/[-:T]/g, '')}` : '';

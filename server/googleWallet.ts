@@ -7,7 +7,7 @@
 //
 // Rules kept here:
 // - Only the server talks to Google. The service account key lives in a Vercel env var only.
-// - Barcodes go to Google (they must, to show on the pass) but never into logs or error messages:
+// - QR code ticket values go to Google (they must, to show on the pass) but never into logs or error messages:
 //   errors carry the HTTP status and the step, never a request or response body.
 // - A refunded or cancelled ticket's pass is expired; a changed event updates its class, so every
 //   saved pass shows the new date or venue.

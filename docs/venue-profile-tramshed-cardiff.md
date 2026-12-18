@@ -19,7 +19,7 @@ Reports go straight to this recipient as the scheduled job's direct delivery. Th
 | Venue | Tramshed, Cardiff |
 | Timezone | Europe/London (handle GMT/BST changes) |
 | File format | Standard Doorstep close-off CSV (`docs/08` section 5a) |
-| Barcode symbology | QR (standard) |
+| Ticket code symbology | QR (standard) |
 
 ## Proposed schedule (relative to doors; per-event settings can override)
 
@@ -27,7 +27,7 @@ Reports go straight to this recipient as the scheduled job's direct delivery. Th
 | --- | --- | --- |
 | Preview report v1 | Doors minus 48 hours | Buyers have their codes from purchase (since 25 Nov 2026) |
 | Final close-off report | Doors minus 4 hours | Sales snapshot taken at this time |
-| Late-sales revision reports | Every 30 minutes after the final report, until doors minus 30 minutes | Only if barcodes were added or revoked; versioned |
+| Late-sales revision reports | Every 30 minutes after the final report, until doors minus 30 minutes | Only if QR code tickets were added or revoked; versioned |
 | Import acknowledgement due | Doors minus 2 hours | Missed acknowledgement raises an alert in the operations dashboard |
 
 These timings are PROPOSED defaults. Nathan can change them; Claude must not hard-code them.

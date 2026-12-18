@@ -109,7 +109,7 @@ def buttons(*cells, mt=6):
 
 
 def stub():
-    """The ink door pass stub: lit gradient, notches and a dashed tear line. Never a barcode."""
+    """The ink door pass stub: lit gradient, notches and a dashed tear line. Never a QR code ticket."""
     return f'''<table {T} width="100%" bgcolor="{INK}" style="margin:6px 0 20px;background-color:{INK};background-image:linear-gradient(180deg,#2A1F42 0%,{INK} 58%,#140B26 100%);border-radius:22px;box-shadow:0 22px 40px -22px rgba(26,16,48,.55)">
 <tr><td colspan="3" style="padding:22px 24px 18px"><table {T} width="100%"><tr><td valign="top">
 <p style="margin:0 0 10px;font-family:{SANS};font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:{AMBER}">{{{{event_date_short}}}} · Doors {{{{doors_time}}}}</p>
