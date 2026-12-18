@@ -20,13 +20,13 @@ Ken tests at **The Globe, Cardiff: Retro Electro, Friday 4 December 2026, doors 
 
 1. Ken signs in on staging and buys tickets for the gig with a Stripe test card (`4242 4242 4242 4242`, any future expiry, any CVC, any postcode).
 2. Stripe tells our webhook the order is paid. The door passes appear in his Doorstep wallet straight away.
-3. Within 5 minutes the cron sends the **order-confirmed** email from `tickets@doorsteptickets.com` through Resend, to Ken (he is on `EMAIL_TEST_ALLOWLIST`) with Nathan on copy (`EMAIL_TEST_CC`). Subject starts `[TEST]`. The email links to the wallet; it never contains the barcode (repo rule).
-4. Staff press **Operations → Door tests → Email barcode list to test inbox**. The event's valid tickets go, in the standard close-off CSV, to `CLOSEOFF_TEST_RECIPIENT` only. It is never sent to the venue and does not change the scheduled report numbering. The scheduled preview (doors − 48h), final (doors − 4h) and revisions also go to the same test inbox.
+3. Within 5 minutes the cron sends the **order-confirmed** email from `tickets@doorsteptickets.com` through Resend, to Ken (he is on `EMAIL_TEST_ALLOWLIST`) with Nathan on copy (`EMAIL_TEST_CC`). Subject starts `[TEST]`. The email links to the wallet; it never contains the QR code ticket (repo rule).
+4. Staff press **Operations → Door tests → Email QR code ticket list to test inbox**. The event's valid tickets go, in the standard close-off CSV, to `CLOSEOFF_TEST_RECIPIENT` only. It is never sent to the venue and does not change the scheduled report numbering. The scheduled preview (doors − 48h), final (doors − 4h) and revisions also go to the same test inbox.
 5. Nathan or Ken hands the CSV to the box office to load into their scanner, the same way they load any third-party list.
 6. At the door Ken shows the QR in his wallet. If the scanner can't import lists, staff can type the 12-character code (or paste a scan) into **Door tests → Check a door pass code** to see valid or revoked.
 7. To test refunds: refund the order in Stripe test mode. The ticket is revoked, the pass disappears from the wallet, and the next report marks it `revoked`.
 
-## Barcode format (what the scanner sees)
+## QR code ticket format (what the scanner sees)
 
 - QR code, version 1 (21×21 modules), alphanumeric mode, error correction M, 4-module quiet zone, pure black on white, 512 px in the wallet. That is the smallest and most widely readable QR there is; it decodes even when shrunk to 120 px.
 - The value is exactly the `barcode` column of the close-off CSV: 12 characters, A–Z and 2–9 without I, O, 0 or 1.

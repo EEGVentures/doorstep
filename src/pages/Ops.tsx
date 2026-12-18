@@ -20,7 +20,7 @@ type PassCheck =
   | { found: true; ticket: { status: 'valid' | 'revoked'; revoked_reason: string | null; holder_first_name: string | null; holder_last_name: string | null;
       ticket_type: { name: string }; order: { ref: string }; event: { title: string; doors_at: string; venue: { name: string; city: string } } } };
 
-/** Door tests: send the barcode list for an event to the internal test inbox now, and check a pass code by hand. */
+/** Door tests: send the QR code ticket list for an event to the internal test inbox now, and check a pass code by hand. */
 function DoorTests({ events }: { events: Dash['upcomingEvents'] }) {
   const [eventId, setEventId] = useState(events[0]?.id ?? '');
   const [sendMsg, setSendMsg] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
@@ -56,7 +56,7 @@ function DoorTests({ events }: { events: Dash['upcomingEvents'] }) {
               {events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title} · {ev.venue.name}, {ev.venue.city} · {eventDate(ev.doors_at)} doors {eventTime(ev.doors_at)}</option>)}
             </select>
           </div>
-          <button className="btn-secondary" disabled={!eventId || busy} onClick={sendList}>{busy ? 'Sending…' : 'Email barcode list to test inbox'}</button>
+          <button className="btn-secondary" disabled={!eventId || busy} onClick={sendList}>{busy ? 'Sending…' : 'Email QR code ticket list to test inbox'}</button>
         </div>
         {sendMsg && <Notice tone={sendMsg.tone}>{sendMsg.text}</Notice>}
       </div>

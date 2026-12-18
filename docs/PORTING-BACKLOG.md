@@ -5,7 +5,7 @@ The Base44 export (Oct 2026) is the reference. Everything below is listed in rou
 | Base44 | Status in this repo | Notes |
 | --- | --- | --- |
 | Discover, EventDetail, Wallet, Account, Login/Register | Rebuilt | New brand, real data via Supabase |
-| create-checkout, stripe-webhook, refund-order | Rebuilt | Audit bugs fixed: race, 10-min expiry, idempotency, barcode reuse |
+| create-checkout, stripe-webhook, refund-order | Rebuilt | Audit bugs fixed: race, 10-min expiry, idempotency, QR code ticket reuse |
 | auto-close-off, generate-export-csv | Rebuilt | Standard CSV, versioned schedule, sold-out events included, direct to recipient |
 | send-reveal-notifications | Replaced | Door passes arrive with `order-confirmed` (25 Nov 2026); no reminder email (dropped 30 Nov 2026) |
 | BuildShow (create event) | **Done** (14 Dec 2026) | Staff form at `/ops/events`; see docs/ADMIN-PORTAL.md "Adding events". Editing an existing event is still to do |

@@ -1,4 +1,4 @@
-// Confirmation email for a first-access sign-up. Light-first, brand palette, no barcodes, no prices.
+// Confirmation email for a first-access sign-up. Light-first, brand palette, no QR code tickets, no prices.
 const SITE = (process.env.SITE_URL || 'https://doorsteptickets.com').replace(/\/$/, '');
 
 // Registered company details for the footer, from the same COMPANY_* env vars as the app's emails.

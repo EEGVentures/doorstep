@@ -10,7 +10,7 @@ The code runs with the defaults shown, so none of these blocks Friday.
 | 4 | ~~Renewal reminder timing~~ | Withdrawn 24 Nov 2026 (no subscriptions). | |
 | 5 | ~~Company footer details for emails~~ | **Set 9 Dec 2026:** Doorstep is a trading name of Ernest Entertainment Group Ltd, company no. 16383359, 1st Floor, 36 King Street, Bristol BS1 4DZ (defaults in `server/env.ts`; `COMPANY_*` env vars override) | `COMPANY_*` env vars |
 | 6 | Affiliate commission | Not calculated; statements carry the figures | `server/partners.ts` |
-| 7 | Barcode format | 12 characters, A–Z and 2–9 without lookalikes, QR | `generate_barcode()` |
+| 7 | QR code ticket format | 12 characters, A–Z and 2–9 without lookalikes, QR | `generate_barcode()` |
 | 8 | Email confirmation at sign-up | **Decided 4 Nov: off**, for partner and own traffic alike. Marketing emails should still go only to addresses that have opened or clicked a Doorstep email, since sign-up addresses are not verified. | `supabase/config.toml` |
 | 9 | Tramshed real box-office contact | Test recipient nathan@ernestpromotions.com | `venue_closeoff_settings` |
 | 10 | Google sign-in (Base44 had it) | Email and password only | Supabase Auth providers |
